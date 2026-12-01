@@ -151,6 +151,8 @@
   .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6vw; margin-top: 4vh; }
   .member { border-radius: 18px; padding: 2.4vh 1.4vw; background: rgba(255,255,255,.05); border-top: 4px solid var(--gold); }
   .member b { display: block; font-size: clamp(20px, 1.9vw, 32px); margin-bottom: .8vh; }
+  .member.ai { border-top-color: var(--violet); background: rgba(143,91,255,.08); }
+  .member b small { font-size: 11px; letter-spacing: .14em; font-weight: 800; color: var(--violet); border: 1px solid var(--violet); border-radius: 6px; padding: 1px 6px; vertical-align: 4px; margin-left: 6px; }
   .member span { color: var(--ink-2); font-size: clamp(14px, 1.15vw, 18px); line-height: 1.4; }
 
   .check3 .sm { margin-top: 1.2vh; font-size: clamp(13px, 1.05vw, 16px); }
@@ -548,6 +550,7 @@ const TEAM = [
   { name: "Oscar", brings: "Built the samba-enredo corpus and cleaned both datasets; our expert on carnival and samba" },
   { name: "Marco", brings: "Ran both semantic-change notebooks; socio-economic scores for both corpora" },
   { name: "Bea", brings: "Multilingual embeddings and LLM readings of the lyrics; the story and this presentation" },
+  { name: "Claude", ai: true, brings: "AI assistant (Anthropic): coded this presentation, checked the numbers against the notebook outputs, flagged statistical pitfalls" },
 ];
 // Public demo link shown on the last slide (e.g. GitHub Pages, opens without an account)
 const DEMO_URL = "owiwibea.github.io/samba-eurovision-talk";
@@ -852,7 +855,7 @@ const SCENES = [
     html: `<div class="w-full">
         <div class="act-tag auto" style="color:var(--act2)">Why this team</div>
         <h2 class="mid auto2">Carnival, data and models <span class="grad">in one room</span></h2>
-        <div class="team auto3">${TEAM.map(m => `<div class="member"><b>${m.name}</b><span>${m.brings}</span></div>`).join("")}</div>
+        <div class="team auto3">${TEAM.map(m => `<div class="member${m.ai ? " ai" : ""}"><b>${m.name}${m.ai ? " <small>AI</small>" : ""}</b><span>${m.brings}</span></div>`).join("")}</div>
       </div>`,
     notes: "One sentence: what this mix of people made possible that none of us could have done alone." },
 
