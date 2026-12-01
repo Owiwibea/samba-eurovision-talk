@@ -225,6 +225,11 @@
   .br.carn .bm { color: var(--pink); font-weight: 700; }
   .sg { font-size: 12px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 2em; }
   .bl .sg { text-align: right; }
+
+  .csub { margin: 1vh 0 0; color: var(--ink-2); font-size: clamp(15px, 1.4vw, 22px); }
+  .csub b { font-size: 1.3em; font-weight: 900; } .csub b.s { color: #8cc4ff; } .csub b.e { color: #ffb183; }
+  .bk { display: grid; grid-template-columns: 1fr 13em 1fr; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .6vh; }
+  .bk span:first-child { text-align: right; padding-right: 8px; } .bk span:nth-child(2) { text-align: center; } .bk span:last-child { padding-left: 8px; }
   .bnote { margin-top: 1.4vh; font-size: clamp(11px, .9vw, 14px); color: var(--ink-3); line-height: 1.45; } .bnote b { color: var(--ink-2); }
   .ksum { display: grid; gap: 1.4vh; }
   .kk { border-radius: 16px; padding: 1.6vh 1.2vw; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
@@ -805,14 +810,16 @@ const SCENES = [
     html: `<div class="w-full">
         <div class="act-tag auto" style="color:var(--act3)">Comparing the results</div>
         <h2 class="mid auto2">Samba moves its vocabulary <span class="grad">twice as much</span></h2>
+        <p class="csub auto2"><b class="s">40</b> of our 100 words change significantly in frequency in samba, <b class="e">20</b> in Eurovision.</p>
         <div class="cmp auto3">
           <div class="bfly">
             <div class="bh"><span style="color:#8cc4ff">Samba</span><span></span><span style="color:#ffb183">Eurovision</span></div>
+            <div class="bk"><span>words that change · how common</span><span>word family</span><span>how common · words that change</span></div>
             ${FAMCOMP.map(r => `<div class="br ${r.carn ? "carn" : ""}">
               <div class="bl"><span class="sg">${r.ss ? r.ss + "×" : ""}</span><i style="width:${r.sp / 170 * 100}%"></i></div>
               <div class="bm">${r.f}</div>
               <div class="bx"><i style="width:${r.ep / 170 * 100}%"></i><span class="sg">${r.es ? r.es + "×" : ""}</span></div></div>`).join("")}
-            <div class="bnote">Bar: how often the family appears (songs per 100, summed over its 10 words, mean of the 9 periods). <b>n×</b>: words of the family whose frequency changes significantly. Carnival families (Bakhtin) in pink. Caution: the word list was built for samba, so more samba words are frequent enough to show a change.</div>
+            <div class="bnote"><b>How common:</b> family words per 100 songs (e.g. 113 ≈ 1.1 per song), mean of the 9 periods. <b>Words that change:</b> how many of the family’s 10 words change significantly in frequency. Carnival families (Bakhtin) in pink. Caution: the word list was built for samba, so more samba words are frequent enough to show a change.</div>
           </div>
         </div>
       </div>`,
