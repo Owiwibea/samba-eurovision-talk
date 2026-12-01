@@ -338,6 +338,9 @@
 
   /* ---------- video controls ---------- */
   .slot iframe { position: absolute; inset: -12% 0; width: 100%; height: 124%; border: 0; pointer-events: none; }
+  .slot .yt-local { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
+                    background: rgba(13,7,22,.7); color: var(--ink-2); font-size: 13px; padding: 10px; }
+  .slot .yt-local b { color: var(--ink); font-size: 15px; }
   .slot .lnk { position: absolute; right: 92px; top: 8px; z-index: 3; display: none; border: 0; border-radius: 8px; background: rgba(0,0,0,.6); padding: 3px 8px; cursor: pointer; font-size: 12px; }
   body.edit .slot .lnk { display: block; }
   #b-sound.on { color: var(--gold); border-color: var(--gold); }
@@ -854,16 +857,23 @@ function kindOf(src, type) {
   return /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(src) ? "video" : "image";
 }
 function fill(slotEl, src, type) {
-  slotEl.querySelectorAll("img,video,iframe").forEach(n => n.remove());
+  slotEl.querySelectorAll("img,video,iframe,.yt-local").forEach(n => n.remove());
   if (!src) { slotEl.classList.remove("filled"); return; }
   const kind = kindOf(src, type); let m;
   if (kind === "youtube") {
     const id = ytId(src), { start, end } = ytTimes(src);
-    m = document.createElement("iframe");
-    // with an end time the clip start→end is looped by syncMedia; without one the whole video loops
-    m.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&enablejsapi=1&start=${start}`
-          + (end ? `&end=${end}` : `&loop=1&playlist=${id}`);
-    m.allow = "autoplay; encrypted-media"; m.dataset.yt = "1"; m.dataset.start = start; if (end) m.dataset.end = end;
+    if (location.protocol === "file:") {
+      // YouTube refuses embeds from a local file (error 153): show where the clips do play instead
+      m = document.createElement("div"); m.className = "yt-local";
+      m.innerHTML = `<b>YouTube clip</b><span>plays only in the web version:</span><span>owiwibea.github.io/samba-eurovision-talk</span>`;
+    } else {
+      m = document.createElement("iframe");
+      // with an end time the clip start→end is looped by syncMedia; without one the whole video loops
+      m.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&enablejsapi=1&start=${start}`
+            + `&origin=${encodeURIComponent(location.origin)}` + (end ? `&end=${end}` : `&loop=1&playlist=${id}`);
+      m.referrerPolicy = "strict-origin-when-cross-origin";
+      m.allow = "autoplay; encrypted-media"; m.dataset.yt = "1"; m.dataset.start = start; if (end) m.dataset.end = end;
+    }
   } else if (kind === "video") {
     m = document.createElement("video"); m.src = src; m.muted = true; m.loop = true; m.playsInline = true; m.preload = "auto";
   } else { m = document.createElement("img"); m.src = src; m.alt = ""; }
