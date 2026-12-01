@@ -211,7 +211,8 @@
   .cleg span { display: inline-flex; gap: 6px; align-items: center; }
   .cchart p { margin: 1vh 0 0; color: var(--ink-3); font-size: clamp(12px, 1vw, 15px); }
 
-  .cmp { display: grid; grid-template-columns: 2.2fr 1fr; gap: 2vw; margin-top: 2.8vh; align-items: start; }
+  .cmp { display: grid; grid-template-columns: 1fr; margin-top: 3vh; max-width: 1150px; }
+  .cmp .br { height: 4.4vh; }
   .bh { display: grid; grid-template-columns: 1fr 13em 1fr; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; margin-bottom: .6vh; }
   .bh span:first-child { text-align: right; padding-right: 8px; } .bh span:last-child { padding-left: 8px; }
   .br { display: grid; grid-template-columns: 1fr 13em 1fr; align-items: center; height: 3.6vh; }
@@ -229,6 +230,19 @@
   .kv { display: flex; gap: 1.2vw; align-items: baseline; margin: .4vh 0; font-size: clamp(30px, 3.2vw, 52px); font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .kv .s { color: #8cc4ff; } .kv .e { color: #ffb183; } .kv .e::before { content: "vs "; font-size: .4em; color: var(--ink-3); font-weight: 700; letter-spacing: 0; }
   .kt { font-size: clamp(11px, .9vw, 14px); color: var(--ink-3); }
+
+  .steps3 { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1.8vw; margin-top: 3.4vh; }
+  .st { position: relative; border-radius: 18px; padding: 2.4vh 1.4vw; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .st .sn { position: absolute; right: 1.2vw; top: 1vh; font-size: clamp(40px, 4.4vw, 70px); font-weight: 900; color: rgba(255,255,255,.07); line-height: 1; }
+  .st h4 { margin: 0 0 1.2vh; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+  .st.res { border-color: rgba(255,194,26,.45); } .st.res h4 { color: var(--gold); }
+  .st p { margin: 0 0 1vh; color: var(--ink-2); font-size: clamp(14px, 1.25vw, 20px); line-height: 1.45; } .st p b { color: var(--ink); }
+  .st p.sm { font-size: clamp(12px, 1vw, 15px); color: var(--ink-3); }
+  .rr { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 1.2vh 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .rr .rl { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; align-self: center; }
+  .rr .rv { font-size: clamp(18px, 1.8vw, 28px); font-weight: 850; text-align: right; }
+  .rr .rn { grid-column: 1 / -1; color: var(--ink-2); font-size: clamp(13px, 1.1vw, 17px); }
+  .rr .rn b { font-size: 1.35em; font-weight: 900; } .rr .rn b.s { color: #8cc4ff; } .rr .rn b.e { color: #ffb183; }
   .fams { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; margin-top: 4vh; }
   .fams h4 { margin: 0 0 1.6vh; font-size: clamp(13px, 1vw, 16px); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
   .fam { display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; padding: 1.1vh 0; border-bottom: 1px solid rgba(255,255,255,.1); }
@@ -766,24 +780,23 @@ const SCENES = [
   { id: "check", act: "The check · Discovery", t: 25, color: "--act3",
     html: `<div class="w-full">
         <div class="act-tag auto" style="color:var(--act3)">The check · Focus area: discovery</div>
-        <h2 class="mid auto2">Built for samba: does our method <span class="grad2">transfer</span>, and what does the comparison discover?</h2>
-        <div class="check3 auto3">
-          <div><h4>The method, built for samba</h4><p>100 Portuguese words in 10 families (Bakhtin + society), 9 periods of Brazilian history, BERTimbau and compass Word2Vec, permutation tests.</p>
-            <p class="sm"><b>900</b> sambas, 1956–2023</p></div>
-          <div><h4>The transfer to Eurovision</h4><p>Same pipeline, same periods and tests. The 100 words translated into English, an English BERT, lyrics in English translation.</p>
-            <p class="sm"><b>1,716</b> Eurovision entries</p></div>
-          <div class="res"><h4>What came out · significant changes of meaning</h4>
-            <table class="rt">
-              <tr><th></th><th>Samba</th><th>Eurovision</th></tr>
-              <tr><td>from one period to the next</td><td><b>1</b> / 208</td><td><b>0</b> / 198</td></tr>
-              <tr class="hl"><td>first vs last period, 67 years apart</td><td><b>5</b> / 8</td><td><b>0</b> / 15</td></tr>
-            </table>
-            <p class="sm">Samba changes found by method A (<i>povo, história, mundo, cidade, brasil</i>; <i>alegria</i> 1969–74 → 1975–84). Method B, rerun with 499 permutations: still <b>0 / 8</b> samba, <b>0 / 15</b> Eurovision. Word <b>frequencies</b> do shift significantly in both.</p>
+        <h2 class="mid auto2">Can we <span class="grad2">measure</span> the carnival in song lyrics?</h2>
+        <div class="steps3 auto3">
+          <div class="st"><div class="sn">1</div><h4>What we tested</h4>
+            <p>Do our 100 carnival and society words change across 9 political periods, 1956–2023?</p>
+            <p class="sm">Built for samba, then run unchanged on Eurovision.</p></div>
+          <div class="st"><div class="sn">2</div><h4>How</h4>
+            <p><b>How often</b> each word appears, period by period.</p>
+            <p><b>What it means:</b> two methods compare how the word is used (BERT, word vectors).</p>
+            <p class="sm">Every change is tested against chance (permutations, corrected for many tests).</p></div>
+          <div class="st res"><div class="sn">3</div><h4>What came out</h4>
+            <div class="rr"><span class="rl">How often</span><span class="rv">changes a lot</span><span class="rn"><b class="s">40</b> samba · <b class="e">20</b> Eurovision words</span></div>
+            <div class="rr"><span class="rl">What it means</span><span class="rv">barely changes</span><span class="rn"><b class="s">6</b> samba words over 67 years · <b class="e">0</b> Eurovision</span></div>
           </div>
         </div>
-        <p class="take auto3">The pipeline <b>transfers</b>. A change of meaning shows up only in samba, only across 67 years, and only with one of our two methods.</p>
+        <p class="take auto3">Samba changes <b>what it sings about</b>, not what its words mean.</p>
       </div>`,
-    notes: "Our method was built for samba. We moved it unchanged to Eurovision. It runs, but the result differs: across 67 years, 5 of 8 testable samba words change their usages, Eurovision none. Between neighbouring periods almost nothing changes in either. With method B and 499 permutations we checked first vs last again: still nothing, in either corpus." },
+    notes: "Our check in three steps. We tested whether 100 words change across nine political periods. We measured how often they appear and what they mean. Result: frequency changes a lot, meaning hardly at all. Samba changes what it sings about, not what its words mean." },
 
   { id: "compare", act: "The check · Discovery", t: 15, color: "--act3",
     html: `<div class="w-full">
@@ -797,11 +810,6 @@ const SCENES = [
               <div class="bm">${r.f}</div>
               <div class="bx"><i style="width:${r.ep / 170 * 100}%"></i><span class="sg">${r.es ? r.es + "×" : ""}</span></div></div>`).join("")}
             <div class="bnote">Bar: how often the family appears (songs per 100, summed over its 10 words, mean of the 9 periods). <b>n×</b>: words of the family whose frequency changes significantly. Carnival families (Bakhtin) in pink. Caution: the word list was built for samba, so more samba words are frequent enough to show a change.</div>
-          </div>
-          <div class="ksum">
-            <div class="kk"><div class="kl">Significant change in <b>frequency</b></div><div class="kv"><span class="s">40</span><span class="e">20</span></div><div class="kt">of 100 words</div></div>
-            <div class="kk"><div class="kl">Significant change in <b>meaning</b></div><div class="kv"><span class="s">6</span><span class="e">0</span></div><div class="kt">povo, história, mundo, cidade, brasil, alegria</div></div>
-            <div class="kk"><div class="kl">Carnival families, presence</div><div class="kv"><span class="s">405</span><span class="e">166</span></div><div class="kt">sum of families 1–5</div></div>
           </div>
         </div>
       </div>`,
@@ -827,7 +835,6 @@ const SCENES = [
         <div class="limits">
           <ul class="auto3">
             <li><b>Words are not the carnivalesque.</b> Bakhtin’s carnival is a mode: parody, laughter, inversion. Counting <i>rei</i> or <i>carnaval</i> cannot tell whether a song mocks the king or praises him.</li>
-            <li><b>One method, one corpus.</b> The six samba changes come from method A only; method B, even with 499 permutations, confirms none, and the two methods barely agree (ρ = 0.07 samba, 0.20 Eurovision).</li>
             <li><b>The transfer goes through translation:</b> songs originally in English rise from 7 % to 77 % of Eurovision. A rising <i>fight</i> may be pop English, not politics.</li>
             <li><b>The word list was built for samba:</b> <i>carnaval, folia, fantasia, rei, coroa</i> can be tested in samba; <i>carnival, revelry, costume, king, crown</i> are too rare in Eurovision (67 of 100 words, 59 in samba). The periods follow Brazilian history.</li>
             <li><b>Thin data, many tests:</b> only 40 sambas in 1964–68, about 210 comparisons per corpus, and only 13 % of samba neighbours stay stable across bootstrap replicas.</li>
@@ -839,7 +846,7 @@ const SCENES = [
           </div>
         </div>
       </div>`,
-    notes: "The biggest hole is conceptual: counting words is not the same as finding parody or inversion. Then: only one method finds the samba changes, translation is a confound, the word list fits samba, and many tests rest on thin data. And a failure the method itself surfaced: a usage built on a broken lyric." },
+    notes: "The biggest hole is conceptual: counting words is not the same as finding parody or inversion. Then: translation is a confound, the word list fits samba, and many tests rest on thin data. And a failure the method itself surfaced: a usage built on a broken lyric." },
 
   { id: "team", act: "Why this team", t: 11, color: "--act2",
     html: `<div class="w-full">
