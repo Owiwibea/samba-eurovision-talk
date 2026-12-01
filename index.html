@@ -368,6 +368,8 @@
   @keyframes catSway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
   @keyframes tail { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
   @keyframes plume { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  #warm { font-size: 11.5px; color: var(--ink-3); padding: 6px 10px; border-radius: 999px; background: rgba(13,7,22,.6); }
+  #warm:empty { display: none; }
   #timer { font-variant-numeric: tabular-nums; padding: 6px 10px; border-radius: 999px; background: rgba(13,7,22,.6); display: none; }
   #timer.late { color: var(--pink); }
   body.notes-on #timer { display: inline-block; }
@@ -418,6 +420,7 @@
 <div id="actlabel"></div>
 <div id="notes"></div>
 <div id="hud">
+  <span id="warm"></span>
   <span id="timer">0:00</span>
   <button id="b-sound" title="Video sound on/off (M)">🔇 Sound</button>
   <button id="b-edit" title="Edit images and videos (E)">🖼 Media</button>
@@ -1002,6 +1005,17 @@ function fill(slotEl, src, type) {
 }
 // videos only play in the active scene and restart when it is entered
 let soundOn = false, mediaSynced = false;
+// Warm-up: for the first WARMUP_S seconds every YouTube clip plays muted in the background,
+// so pre-roll ads run out while you are still on the first slide. Then clips off-screen pause.
+const WARMUP_S = 45, PAGE_T0 = Date.now();
+const warming = () => (Date.now() - PAGE_T0) / 1000 < WARMUP_S;
+setTimeout(() => syncMedia(), WARMUP_S * 1000 + 200);
+(function warmBadge() {
+  const el = document.getElementById("warm"); if (!el) return;
+  const left = Math.ceil(WARMUP_S - (Date.now() - PAGE_T0) / 1000);
+  if (left <= 0 || (WARMUP_S - left > 3 && !document.querySelector("iframe[data-yt]"))) { el.remove(); return; }
+  el.textContent = `videos warming up · ${left} s`; setTimeout(warmBadge, 1000);
+})();
 const yt = (f, func, args = []) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
 // YouTube clip times from the link: t=95, t=1m35s or start=95, plus our own end=105 (seconds or 1m45s)
 function ytTimes(u) {
@@ -1023,7 +1037,7 @@ function syncMedia() {
       const start = +f.dataset.start || 0, end = +f.dataset.end || 0;
       const send = () => {
         yt(f, soundOn && active ? "unMute" : "mute");
-        if (!active) { yt(f, "pauseVideo"); clearInterval(f._loop); f._on = false; return; }
+        if (!active) { if (warming()) { yt(f, "playVideo"); return; } yt(f, "pauseVideo"); clearInterval(f._loop); f._on = false; return; }
         if (!f._on) {                       // entering the scene: start the clip from the beginning
           f._on = true; yt(f, "seekTo", [start, true]); yt(f, "playVideo");
           clearInterval(f._loop);
