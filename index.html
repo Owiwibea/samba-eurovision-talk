@@ -453,10 +453,9 @@ const spark = (label, vals, color) => {
 };
 // Why this team: one line per person (max. 5 people)
 const TEAM = [
-  { name: "[Name]", brings: "[what they bring, e.g. samba and Brazilian history]" },
-  { name: "[Name]", brings: "[e.g. Portuguese / Spanish lyrics, translation]" },
-  { name: "[Name]", brings: "[e.g. BERT and Word2Vec models, statistics]" },
-  { name: "[Name]", brings: "[e.g. carnival theory, Bakhtin]" },
+  { name: "Oscar", brings: "Built the samba-enredo corpus; our expert on carnival and samba" },
+  { name: "Marco", brings: "Ran both semantic-change notebooks; socio-economic scores for both corpora" },
+  { name: "Bea", brings: "Multilingual embeddings and LLM readings of the lyrics; the story and this presentation" },
 ];
 // Public demo link shown on the last slide (e.g. GitHub Pages, opens without an account)
 const DEMO_URL = "owiwibea.github.io/samba-eurovision-talk";
@@ -718,7 +717,7 @@ const SCENES = [
   { id: "team", act: "Why this team", t: 12, color: "--act2",
     html: `<div class="w-full">
         <div class="act-tag auto" style="color:var(--act2)">Why this team</div>
-        <h2 class="mid auto2">Carnival, languages and models <span class="grad">in one room</span></h2>
+        <h2 class="mid auto2">Carnival, data and models <span class="grad">in one room</span></h2>
         <div class="team auto3">${TEAM.map(m => `<div class="member"><b>${m.name}</b><span>${m.brings}</span></div>`).join("")}</div>
       </div>`,
     notes: "One sentence: what this mix of people made possible that none of us could have done alone." },
