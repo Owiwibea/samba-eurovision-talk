@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<title>The World Upside Down · Samba-enredo &amp; Eurovision 1956–2023</title>
+<style>
+  :root {
+    --ink: #fff8ee; --ink-2: rgba(255,248,238,.72); --ink-3: rgba(255,248,238,.5);
+    --night: #0d0716; --night-2: #1a0f2b;
+    /* festive accents (decoration only, not data colours) */
+    --pink: #ff2e88; --gold: #ffc21a; --teal: #00d1b2; --violet: #8f5bff; --orange: #ff6a1a; --sky: #2fb4ff;
+    /* data colours: corpus identity */
+    --csec: #338ced; --esc: #ff7a2f;
+    --act1: var(--pink); --act2: var(--gold); --act3: var(--teal); --act4: var(--violet);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night); color: var(--ink);
+               font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font: inherit; color: inherit; }
+
+  /* ---------- stage & scenes ---------- */
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+  .scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 6vh 6vw 10vh;
+           opacity: 0; pointer-events: none; transform: translateY(5vh) scale(.985);
+           transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .scene.past { transform: translateY(-5vh) scale(.985); }
+  .scene.active { opacity: 1; pointer-events: auto; transform: none; }
+  /* Act II: horizontal parade */
+  .scene.h { transform: translateX(70vw); opacity: 0; transition: opacity .9s ease, transform 1s cubic-bezier(.25,.8,.2,1); }
+  .scene.h.past { transform: translateX(-70vw); }
+  .scene.h.active { transform: none; opacity: 1; }
+
+  .bg { position: absolute; inset: 0; z-index: -1; }
+  .bg .slot { position: absolute; inset: 0; border-radius: 0; }
+  .bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+               background: linear-gradient(180deg, rgba(13,7,22,.25) 0%, rgba(13,7,22,.55) 55%, rgba(13,7,22,.92) 100%); }
+  .bg.side::after { background: linear-gradient(90deg, rgba(13,7,22,.96) 0%, rgba(13,7,22,.82) 42%, rgba(13,7,22,.15) 100%); }
+
+  .act-tag { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 750; margin-bottom: 2.2vh; display: inline-flex; gap: 10px; align-items: center; }
+  .act-tag::before { content: ""; width: 34px; height: 3px; border-radius: 2px; background: currentColor; }
+  h1, h2, h3 { margin: 0; font-weight: 880; letter-spacing: -.025em; line-height: 1.02; }
+  .mega { font-size: clamp(44px, 8.4vw, 132px); }
+  .big { font-size: clamp(34px, 5.2vw, 84px); }
+  .mid { font-size: clamp(26px, 3.4vw, 54px); }
+  .lead { font-size: clamp(17px, 1.6vw, 25px); color: var(--ink-2); max-width: 46ch; margin-top: 2.6vh; line-height: 1.4; }
+  .grad { background: linear-gradient(95deg, var(--pink), var(--orange) 45%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad2 { background: linear-gradient(95deg, var(--teal), var(--sky) 50%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .w-full { width: 100%; max-width: 1400px; }
+  .center { text-align: center; }
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.on { opacity: 1; transform: none; }
+  .scene.active .auto { animation: rise .9s .25s both cubic-bezier(.2,.8,.2,1); }
+  .scene.active .auto2 { animation: rise .9s .65s both cubic-bezier(.2,.8,.2,1); }
+  .scene.active .auto3 { animation: rise .9s 1.05s both cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- media slots ---------- */
+  .slot { position: relative; overflow: hidden; border-radius: 18px;
+          background: radial-gradient(120% 90% at 20% 10%, rgba(255,46,136,.55), transparent 60%),
+                      radial-gradient(90% 80% at 90% 90%, rgba(0,209,178,.45), transparent 60%),
+                      radial-gradient(70% 70% at 70% 20%, rgba(255,194,26,.4), transparent 60%), #2a1440; }
+  .slot img, .slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot .hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; font-size: 13px; color: rgba(255,255,255,.85);
+                padding: 10px 14px; border: 1.5px dashed rgba(255,255,255,.45); border-radius: 12px; max-width: 80%; pointer-events: none; }
+  .bg .slot .hint { top: 22%; }
+  .slot.filled .hint { display: none; }
+  .slot.over { outline: 3px solid var(--gold); outline-offset: -3px; }
+  .slot .rm { position: absolute; right: 8px; top: 8px; z-index: 3; display: none; border: 0; border-radius: 8px; background: rgba(0,0,0,.6); padding: 3px 8px; cursor: pointer; font-size: 12px; }
+  body.edit .slot.filled .rm { display: block; }
+  body.edit .slot { outline: 1.5px dashed rgba(255,255,255,.5); outline-offset: -1.5px; cursor: copy; }
+  body:not(.edit) .slot:not(.filled) .hint { opacity: .0; }
+  body.edit .slot .hint, .slot:hover .hint { opacity: 1; }
+
+  /* ---------- Act I ---------- */
+  .quote { font-size: clamp(30px, 4.2vw, 70px); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; max-width: 20ch; }
+  .quote .q { color: var(--pink); }
+  .cite { margin-top: 3vh; color: var(--ink-2); font-size: clamp(14px, 1.2vw, 19px); }
+  .flips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2vw; margin-top: 5vh; perspective: 1200px; }
+  .flip { height: clamp(120px, 22vh, 230px); position: relative; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.5,-0.3,.3,1.4); }
+  .flip.on { transform: rotateX(180deg); }
+  .flip > div { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                font-size: clamp(26px, 3.2vw, 54px); font-weight: 850; letter-spacing: -.02em; }
+  .flip small { font-size: clamp(12px, 1vw, 16px); font-weight: 600; opacity: .8; letter-spacing: .02em; margin-top: 4px; }
+  .flip .front { background: linear-gradient(160deg, #3a2a52, #22183a); border: 1px solid rgba(255,255,255,.14); color: var(--ink); }
+  .flip .back { transform: rotateX(180deg); color: #1b0b1f; }
+  .flip:nth-child(1) .back { background: linear-gradient(150deg, var(--gold), var(--orange)); }
+  .flip:nth-child(2) .back { background: linear-gradient(150deg, var(--pink), var(--violet)); color: #fff; }
+  .flip:nth-child(3) .back { background: linear-gradient(150deg, var(--teal), var(--sky)); }
+  .flip:nth-child(4) .back { background: linear-gradient(150deg, var(--orange), var(--pink)); color: #fff; }
+  .flip-cap { margin-top: 3.5vh; color: var(--ink-2); font-size: clamp(15px, 1.4vw, 22px); }
+
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6vw; margin-top: 4vh; }
+  .cat { position: relative; border-radius: 20px; padding: 2.6vh 1.4vw 2.2vh; background: linear-gradient(170deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+         border: 1px solid rgba(255,255,255,.12); overflow: hidden; opacity: 0; }
+  .scene.active .cat { animation: rise .8s both cubic-bezier(.2,.8,.2,1); }
+  .cat::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--c); }
+  .cat.c1 { --c: linear-gradient(90deg, var(--gold), var(--orange)); --i: var(--gold); }
+  .cat.c2 { --c: linear-gradient(90deg, var(--pink), var(--violet)); --i: var(--pink); }
+  .cat.c3 { --c: linear-gradient(90deg, var(--teal), var(--sky)); --i: var(--teal); }
+  .cat.c4 { --c: linear-gradient(90deg, var(--orange), var(--pink)); --i: var(--orange); }
+  .cat svg { width: clamp(38px, 4.4vw, 64px); height: auto; fill: none; stroke: var(--i); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .cat .num { position: absolute; right: 1.2vw; top: 1.4vh; font-size: clamp(40px, 5vw, 80px); font-weight: 900; color: rgba(255,255,255,.07); line-height: 1; }
+  .cat h3 { font-size: clamp(19px, 1.8vw, 30px); margin: 1.4vh 0 .8vh; letter-spacing: -.015em; }
+  .cat p { margin: 0; color: var(--ink-2); font-size: clamp(13px, 1.12vw, 18px); line-height: 1.4; min-height: 4.2em; }
+  .cat .ex { margin-top: 1.4vh; font-weight: 750; color: var(--i); font-size: clamp(13px, 1.1vw, 17px); }
+  .cat .cfam { margin-top: 1.4vh; padding-top: 1.2vh; border-top: 1px dashed rgba(255,255,255,.2); font-size: clamp(12px, 1vw, 15px); font-weight: 700; color: var(--ink); }
+  .extra { display: flex; flex-wrap: wrap; gap: 1vh 2.4vw; margin-top: 3vh; padding: 1.6vh 1.4vw; border-radius: 14px; background: rgba(255,255,255,.05);
+           font-size: clamp(13px, 1.1vw, 17px); color: var(--ink-2); align-items: baseline; }
+  .extra b { color: var(--ink); margin-right: 6px; text-transform: uppercase; font-size: .78em; letter-spacing: .14em; }
+  .extra .src { margin-left: auto; color: var(--ink-3); font-size: .85em; }
+
+  /* ---------- the check / discovery / limits / team ---------- */
+  .check3 { display: grid; grid-template-columns: 1fr 1.25fr 1.35fr; gap: 2vw; margin-top: 4vh; }
+  .check3 > div { border-top: 3px solid var(--teal); padding-top: 1.6vh; }
+  .check3 h4 { margin: 0 0 1.2vh; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+  .check3 p { margin: 0; color: var(--ink-2); font-size: clamp(14px, 1.3vw, 21px); line-height: 1.45; }
+  .check3 p b { color: var(--ink); }
+  .check3 .res { border-color: var(--gold); } .check3 .res h4 { color: var(--gold); }
+  .bignum { font-size: clamp(56px, 7.5vw, 124px); font-weight: 900; letter-spacing: -.04em; line-height: .95; }
+  .bignum small { font-size: .35em; color: var(--ink-3); font-weight: 700; }
+  .check3 ul { margin: 1.6vh 0 0; padding-left: 1.1em; color: var(--ink-2); font-size: clamp(13px, 1.1vw, 17px); line-height: 1.6; }
+  .check3 ul b { color: var(--ink); }
+  .disc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8vw; margin-top: 3.4vh; }
+  .dcard { border-radius: 18px; padding: 2.2vh 1.4vw; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); opacity: 0; }
+  .scene.active .dcard { animation: rise .8s both cubic-bezier(.2,.8,.2,1); }
+  .dw { font-size: clamp(28px, 3vw, 50px); font-weight: 900; letter-spacing: -.02em; margin-bottom: 1.2vh; }
+  .urow { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; margin-top: 1.2vh; }
+  .urow .ul { font-weight: 750; font-size: clamp(13px, 1.1vw, 17px); }
+  .urow .un { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .urow .bars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; align-items: end; height: 7vh; margin-top: .6vh;
+                border-bottom: 1px solid rgba(255,255,255,.18); }
+  .urow .bars i { display: block; border-radius: 3px 3px 0 0; background: var(--esc); }
+  .urow.out .ul { color: var(--ink-2); font-weight: 600; }
+  .urow.out .bars i { background: rgba(255,255,255,.28); }
+  .dcard .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+  .dcard blockquote { margin: 1.6vh 0 0; font-size: clamp(13px, 1.1vw, 17px); color: var(--ink); font-style: italic; line-height: 1.4; }
+  .dcard cite { display: block; font-style: normal; color: var(--ink-3); font-size: .85em; margin-top: 4px; }
+  .note2 { color: var(--ink-3); font-size: clamp(12px, 1vw, 15px); margin-top: 2.4vh; }
+  .limits { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3vw; margin-top: 3.6vh; align-items: start; }
+  .limits ul { margin: 0; padding: 0; list-style: none; }
+  .limits li { padding: 1.4vh 0 1.4vh 2.2em; border-bottom: 1px solid rgba(255,255,255,.1); color: var(--ink-2); font-size: clamp(14px, 1.2vw, 19px); line-height: 1.45; position: relative; }
+  .limits li::before { content: "✕"; position: absolute; left: .2em; top: 1.3vh; color: var(--pink); font-weight: 900; }
+  .limits li b { color: var(--ink); }
+  .fail { border-radius: 20px; padding: 2.6vh 1.6vw; background: linear-gradient(150deg, rgba(255,46,136,.22), rgba(143,91,255,.16)); border: 1px solid rgba(255,46,136,.45); }
+  .fail .ft { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--pink); font-weight: 800; }
+  .fail .fq { font-size: clamp(28px, 3vw, 50px); font-weight: 900; letter-spacing: -.02em; margin: 1vh 0; }
+  .fail p { margin: 0; color: var(--ink-2); font-size: clamp(14px, 1.15vw, 18px); line-height: 1.45; } .fail p b { color: var(--ink); }
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.6vw; margin-top: 4vh; }
+  .member { border-radius: 18px; padding: 2.4vh 1.4vw; background: rgba(255,255,255,.05); border-top: 4px solid var(--gold); }
+  .member b { display: block; font-size: clamp(20px, 1.9vw, 32px); margin-bottom: .8vh; }
+  .member span { color: var(--ink-2); font-size: clamp(14px, 1.15vw, 18px); line-height: 1.4; }
+
+  .check3 .sm { margin-top: 1.2vh; font-size: clamp(13px, 1.05vw, 16px); }
+  .rt { width: 100%; border-collapse: collapse; margin-top: .4vh; font-variant-numeric: tabular-nums; }
+  .rt th { text-align: right; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 0 0 .8vh; }
+  .rt td { padding: 1.1vh 0; border-top: 1px solid rgba(255,255,255,.12); color: var(--ink-2); font-size: clamp(13px, 1.1vw, 17px); }
+  .rt td:not(:first-child) { text-align: right; white-space: nowrap; padding-left: 1vw; }
+  .rt td b { font-size: 1.9em; color: var(--ink); font-weight: 900; }
+  .rt tr.hl td:nth-child(2) b { color: var(--gold); }
+  .take { margin-top: 3.4vh; font-size: clamp(18px, 1.9vw, 30px); font-weight: 750; letter-spacing: -.01em; }
+  .take b { color: var(--gold); }
+  .disc2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; margin-top: 3vh; }
+  .dcard p { margin: 1.4vh 0 0; color: var(--ink-2); font-size: clamp(13px, 1.1vw, 17px); line-height: 1.45; }
+  .dcard p b { color: var(--ink); }
+  .dcard.s { border-top: 4px solid var(--csec); } .dcard.e { border-top: 4px solid var(--esc); }
+  .dk { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; color: var(--ink-3); }
+  .dh { font-size: clamp(20px, 2vw, 32px); font-weight: 850; letter-spacing: -.015em; margin: .6vh 0 1.4vh; }
+  .nb { display: grid; grid-template-columns: 5.5em 1fr; gap: 10px; padding: .9vh 0; border-top: 1px solid rgba(255,255,255,.1); font-size: clamp(13px, 1.1vw, 17px); color: var(--ink-3); }
+  .nb .yr { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .nb b { color: var(--ink); }
+  .sp { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4vw; margin-top: 1.6vh; }
+  .spk { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: end; }
+  .spk .sl { font-weight: 800; font-size: clamp(14px, 1.2vw, 19px); }
+  .spk .sv { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .spk .sb { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; height: 6.5vh; align-items: end; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .spk .sb i { display: block; border-radius: 3px 3px 0 0; }
+  .fams { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; margin-top: 4vh; }
+  .fams h4 { margin: 0 0 1.6vh; font-size: clamp(13px, 1vw, 16px); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
+  .fam { display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; padding: 1.1vh 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .fam b { font-size: clamp(18px, 1.7vw, 28px); font-weight: 800; }
+  .fam .n { font-size: clamp(14px, 1.2vw, 20px); font-weight: 800; }
+  .fam .ex { grid-column: 2; color: var(--ink-3); font-size: clamp(12px, 1vw, 16px); }
+  .fams .carn .n { color: var(--pink); } .fams .soc .n { color: var(--teal); }
+
+  /* ---------- Act II ---------- */
+  .period { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4vw; align-items: center; width: 100%; max-width: 1500px; }
+  .period .yrs { font-size: clamp(54px, 9vw, 150px); font-weight: 900; letter-spacing: -.04em; line-height: .9; }
+  .period .yrs span { color: var(--ink-3); font-weight: 700; }
+  .period .pname { font-size: clamp(22px, 2.5vw, 40px); font-weight: 800; margin-top: 1.4vh; }
+  .period .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; margin-top: 3.5vh; }
+  .period .two div { border-top: 3px solid; padding-top: 1.2vh; font-size: clamp(14px, 1.15vw, 18.5px); color: var(--ink-2); line-height: 1.45; }
+  .period .two b { display: block; color: var(--ink); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .6vh; }
+  .period .two .br { border-color: var(--csec); } .period .two .eu { border-color: var(--esc); }
+  .period .slot { aspect-ratio: 4/3; width: 100%; box-shadow: 0 30px 80px rgba(0,0,0,.5); transform: rotate(1.2deg); }
+  .period .slot.s2 { position: absolute; width: 46%; right: -3%; bottom: -10%; transform: rotate(-4deg); border: 5px solid var(--night); }
+  .period .pics { position: relative; }
+  .period .datum { margin-top: 3vh; display: inline-flex; gap: 10px; align-items: baseline; padding: 1vh 1.2vw; border-radius: 12px; background: rgba(255,255,255,.07);
+                   font-size: clamp(13px, 1.05vw, 17px); color: var(--ink-2); }
+  .period .datum b { color: var(--gold); font-size: 1.15em; }
+  #route { position: fixed; left: 6vw; right: 6vw; bottom: 5.2vh; height: 46px; z-index: 10; opacity: 0; transition: opacity .6s; pointer-events: none; }
+  #route.on { opacity: 1; }
+  #route .line { position: absolute; left: 0; right: 0; top: 22px; height: 2px; background: rgba(255,255,255,.18); }
+  #route .fill { position: absolute; left: 0; top: 21px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--pink), var(--gold)); transition: width 1s cubic-bezier(.25,.8,.2,1); }
+  #route .stop { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 11.5px; color: var(--ink-3); font-weight: 650; white-space: nowrap; }
+  #route .stop i { display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--night); border: 2px solid rgba(255,255,255,.35); margin: 17px auto 0; transition: all .5s; }
+  #route .stop.done i { background: var(--gold); border-color: var(--gold); }
+  #route .stop.cur { color: var(--ink); } #route .stop.cur i { transform: scale(1.7); box-shadow: 0 0 0 6px rgba(255,194,26,.25); }
+  #route .stop.off { opacity: .35; } #route .stop.off i { transform: scale(.6); } #route .stop span { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); }
+
+  /* ---------- Act III ---------- */
+  .duel { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; max-width: 1500px; border-radius: 24px; overflow: hidden; }
+  .duel .side { position: relative; padding: 3.6vh 2.6vw 3vh; min-height: 66vh; display: flex; flex-direction: column; }
+  .duel .side .slot { position: absolute; inset: 0; border-radius: 0; z-index: 0; }
+  .duel .side::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .duel .l::after { background: linear-gradient(180deg, rgba(10,30,70,.35), rgba(8,14,40,.95) 55%); }
+  .duel .r::after { background: linear-gradient(180deg, rgba(80,20,0,.3), rgba(40,8,10,.95) 55%); }
+  .duel .side > *:not(.slot) { position: relative; z-index: 2; }
+  .duel h3 { font-size: clamp(30px, 3.6vw, 60px); }
+  .duel .l h3 { color: #8cc4ff; } .duel .r h3 { color: #ffb183; }
+  .duel .sub { color: var(--ink-2); font-size: clamp(13px, 1.1vw, 18px); margin-top: .6vh; }
+  .duel ul { list-style: none; margin: auto 0 0; padding: 0; }
+  .duel li { padding: 1.3vh 0; border-top: 1px solid rgba(255,255,255,.14); font-size: clamp(15px, 1.35vw, 22px); font-weight: 650; }
+  .duel li small { display: block; font-size: 11.5px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; margin-bottom: 2px; }
+  .punch { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 7vh; width: min(1100px, 88vw); text-align: center; z-index: 5;
+           padding: 2.2vh 2vw; border-radius: 18px; background: rgba(13,7,22,.88); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.15);
+           font-size: clamp(20px, 2.3vw, 38px); font-weight: 850; letter-spacing: -.015em; line-height: 1.2; }
+  .cloud { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; width: 100%; max-width: 1400px; margin-top: 4vh; }
+  .cloud .col h4 { margin: 0 0 2vh; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .cloud .words { display: flex; flex-wrap: wrap; gap: .4em .7em; align-items: baseline; }
+  .cloud .words span { font-weight: 850; letter-spacing: -.02em; line-height: 1; opacity: 0; transform: translateY(16px) scale(.9); transition: all .6s cubic-bezier(.2,1.4,.4,1); }
+  .scene.active .cloud .words span { opacity: 1; transform: none; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  /* ---------- Act IV ---------- */
+  .chart-wrap { width: 100%; max-width: 1400px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2.4vh 0 1.4vh; }
+  .chip { border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 650; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--night); border-color: var(--ink); }
+  #stream svg { width: 100%; height: auto; display: block; overflow: visible; }
+  #stream .lbl { fill: var(--ink-3); font-size: 13px; }
+  #stream .lbl-b { fill: var(--ink); font-size: 16px; font-weight: 800; }
+  #stream .grid { stroke: rgba(255,255,255,.08); }
+  .legend { display: flex; gap: 22px; font-size: 14px; color: var(--ink-2); margin-top: 1vh; }
+  .legend span { display: inline-flex; gap: 8px; align-items: center; }
+
+  .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vw; width: 100%; max-width: 1400px; margin-top: 3.4vh; }
+  .board { border-radius: 20px; padding: 2.2vh 1.6vw; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .board .bt { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.4vh; }
+  .board .bt b { font-size: clamp(18px, 1.6vw, 26px); }
+  .board .bt span { color: var(--ink-3); font-size: 13px; }
+  .brow { display: grid; grid-template-columns: 2em 1fr 4.2em; gap: 10px; align-items: center; padding: .9vh .6vw; border-radius: 10px; font-size: clamp(16px, 1.45vw, 24px);
+          opacity: 0; transform: translateX(-20px); transition: all .6s cubic-bezier(.2,1.2,.3,1); }
+  .brow.on { opacity: 1; transform: none; }
+  .brow .rk { color: var(--ink-3); font-weight: 700; }
+  .brow .w { font-weight: 800; } .brow .w small { color: var(--ink-3); font-weight: 600; font-size: .62em; margin-left: 6px; }
+  .brow .p { text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .brow.top { background: linear-gradient(90deg, rgba(255,46,136,.35), rgba(255,194,26,.25)); }
+  .brow.top .p { color: var(--gold); }
+  .shout { font-size: clamp(30px, 4vw, 66px); font-weight: 900; letter-spacing: -.03em; text-align: center; margin-top: 3vh; min-height: 1.2em; }
+  .shout.pop { animation: pop .7s cubic-bezier(.2,1.7,.4,1); }
+  @keyframes pop { 0% { transform: scale(.7); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+
+  /* ---------- HUD ---------- */
+  #progress { position: fixed; left: 0; top: 0; height: 4px; z-index: 30; background: linear-gradient(90deg, var(--pink), var(--gold), var(--teal), var(--violet)); transition: width .6s ease; }
+  #hud { position: fixed; right: 18px; bottom: 14px; z-index: 30; display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+  #hud button { border: 1px solid rgba(255,255,255,.2); background: rgba(13,7,22,.6); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  #hud button:hover { color: var(--ink); }
+  #actlabel { position: fixed; left: 18px; bottom: 14px; z-index: 30; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; cursor: default; user-select: none; }
+  #actlabel .left { color: var(--ink-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+  body.giro-on #actlabel .left { color: rgba(26,13,8,.6); }
+
+  /* ---------- the carnival cat on the opening slide (click = upside down) ---------- */
+  .opener-cat { position: absolute; right: 7vw; bottom: 12vh; width: min(40vh, 24vw); aspect-ratio: 220 / 300; cursor: pointer; z-index: 2;
+                filter: drop-shadow(0 20px 40px rgba(0,0,0,.45)); -webkit-tap-highlight-color: transparent; }
+  .opener-cat .slot { position: absolute; inset: 0; border-radius: 22px; background: none; }
+  .opener-cat .slot:not(.filled) { pointer-events: none; }
+  body.edit .opener-cat .slot { pointer-events: auto; }
+  .opener-cat .slot.filled ~ .flipper svg { display: none; }
+  .opener-cat .flipper { position: absolute; inset: 0; transition: transform 1s cubic-bezier(.6,-0.45,.3,1.55); }
+  .opener-cat.flipped .flipper, .opener-cat.flipped .slot { transform: rotate(180deg); }
+  .opener-cat .slot { transition: transform 1s cubic-bezier(.6,-0.45,.3,1.55); }
+  .opener-cat svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .scene.active .opener-cat .dancer { transform-box: fill-box; transform-origin: 50% 90%; animation: catIn .9s .5s cubic-bezier(.2,1.5,.4,1) both, catSway 1.6s 1.4s ease-in-out infinite alternate; }
+  .scene.active .opener-cat .tail { transform-origin: 150px 250px; animation: tail .5s ease-in-out infinite alternate; }
+  .scene.active .opener-cat .feathers { transform-origin: 100px 70px; animation: plume .6s ease-in-out infinite alternate; }
+  .opener-cat:hover .dancer { animation-duration: .9s, .35s; }
+  .opener-cat .say { position: absolute; left: 50%; top: -5vh; transform: translateX(-50%); white-space: nowrap; font-family: Impact, "Anton", "Arial Black", sans-serif;
+                     text-transform: uppercase; font-size: min(4.6vh, 3vw); color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 0 3px 0 #000;
+                     opacity: 0; transition: opacity .4s .7s; pointer-events: none; }
+  .opener-cat.flipped .say { opacity: 1; }
+  @keyframes catIn { from { transform: translateY(40vh) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes catSway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  @keyframes tail { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+  @keyframes plume { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  #timer { font-variant-numeric: tabular-nums; padding: 6px 10px; border-radius: 999px; background: rgba(13,7,22,.6); display: none; }
+  #timer.late { color: var(--pink); }
+  body.notes-on #timer { display: inline-block; }
+  #notes { position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); width: min(900px, 92vw); z-index: 30; display: none;
+           background: rgba(13,7,22,.92); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 12px 16px; font-size: 15px; color: var(--ink-2); }
+  body.notes-on #notes { display: block; }
+  #notes b { color: var(--gold); }
+  .ph-badge { position: fixed; top: 14px; right: 18px; z-index: 30; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+              background: rgba(255,194,26,.16); color: var(--gold); border: 1px solid rgba(255,194,26,.4); display: none; }
+  body.data-scene.placeholder .ph-badge { display: block; }
+  #help { position: fixed; inset: 0; z-index: 40; background: rgba(13,7,22,.9); display: none; align-items: center; justify-content: center; }
+  #help.on { display: flex; }
+  #help div { max-width: 620px; font-size: 16px; line-height: 1.8; }
+  #help kbd { display: inline-block; min-width: 1.8em; text-align: center; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; padding: 0 6px; margin-right: 6px; font: 600 13px system-ui; }
+  canvas#confetti { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+
+  /* ---------- El giro ---------- */
+  .scene.giro { background: #f4a81d; color: #1a0d08; padding: 5vh 4vw 9vh; align-items: flex-start; }
+  .giro .inner { width: 100%; max-width: 1700px; }
+  .giro .tag { color: #6b1f5c; font-weight: 750; font-size: clamp(16px, 1.6vw, 26px); }
+  .giro h2 { font-family: "Anton", "Bebas Neue", Impact, "Arial Narrow", sans-serif; font-weight: 400; letter-spacing: -.005em; line-height: .96;
+             font-size: min(15vh, 9.6vw); margin: 1vh 0 2.6vh; text-transform: none; }
+  .giro h2 span { display: block; }
+  .giro p { font-size: min(3.4vh, 2vw); line-height: 1.5; margin: 0 0 1.8vh; max-width: 74ch; }
+  .giro .voz { font-weight: 850; }
+  .giro .hyp { display: inline-block; margin-top: 1.2vh; background: #1a0d08; color: #f4a81d; border-radius: 999px; padding: 1.1vh 1.6vw; font-size: clamp(13px, 1.25vw, 20px); }
+  .scene.giro ~ #route, body.giro-on #actlabel, body.giro-on #hud { color: #1a0d08; }
+  body.giro-on #hud button { background: rgba(26,13,8,.08); border-color: rgba(26,13,8,.3); color: #1a0d08; }
+
+  /* ---------- video controls ---------- */
+  .slot iframe { position: absolute; inset: -12% 0; width: 100%; height: 124%; border: 0; pointer-events: none; }
+  .slot .lnk { position: absolute; right: 92px; top: 8px; z-index: 3; display: none; border: 0; border-radius: 8px; background: rgba(0,0,0,.6); padding: 3px 8px; cursor: pointer; font-size: 12px; }
+  body.edit .slot .lnk { display: block; }
+  #b-sound.on { color: var(--gold); border-color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="stage"></div>
+<div id="route"><div class="line"></div><div class="fill"></div></div>
+<canvas id="confetti"></canvas>
+<div class="ph-badge">Placeholder data</div>
+<div id="actlabel"></div>
+<div id="notes"></div>
+<div id="hud">
+  <span id="timer">0:00</span>
+  <button id="b-sound" title="Video sound on/off (M)">🔇 Sound</button>
+  <button id="b-edit" title="Edit images and videos (E)">🖼 Media</button>
+  <button id="b-notes" title="Speaker notes (N)">Notes</button>
+  <button id="b-full" title="Fullscreen (F)">⛶</button>
+  <button id="b-prev" title="Back (←)">←</button>
+  <button id="b-next" title="Next (→ / Space)">→</button>
+</div>
+<div id="help"><div>
+  <h3 class="mid" style="margin-bottom:16px">Controls</h3>
+  <kbd>→</kbd><kbd>␣</kbd> next &nbsp; <kbd>←</kbd> back &nbsp; <kbd>Home</kbd> start<br>
+  <kbd>F</kbd> fullscreen &nbsp; <kbd>N</kbd> speaker notes + timer &nbsp; <kbd>E</kbd> show media slots &nbsp; <kbd>M</kbd> sound on/off<br>
+  <b>Adding images &amp; videos:</b> drag a file onto a media slot. In <kbd>E</kbd> mode you can also click a slot, or use “🔗 Link” for a YouTube or video URL (add <code>&amp;t=95&amp;end=105</code> to loop a clip). YouTube needs the page opened via http(s), e.g. GitHub Pages. Videos only play in their own scene, muted until you press <kbd>M</kbd>. Media are stored in this browser.
+  For the whole team: put the files in <code>media/</code> and add them to <code>IMAGES</code> in the code.<br>
+  <kbd>?</kbd> this help
+</div></div>
+<input type="file" id="file-in" accept="image/*,video/*" hidden>
+
+<script src="data.js"></script>
+<script>
+/* =====================================================================
+   MEDIA FOR THE WHOLE TEAM
+   Put the file in media/ and assign it to a slot here.
+   (Media dropped in via drag & drop override these in your own browser.)
+   ===================================================================== */
+const IMAGES = {
+  // Image:   opener: "media/sapucai_night.jpg",
+  // Video:   opener: "media/desfile_loop.mp4",           (mp4/webm, plays muted in a loop, M = sound)
+  // YouTube: "duel-r": "https://www.youtube.com/watch?v=VIDEO_ID&t=95&end=105",  (loops 1:35–1:45; without end= the whole video loops)
+  //          YouTube only plays when the page is opened via http(s) (GitHub Pages or a local server), not as a file:// page.
+  // Cat on the opening slide: cat: "media/our_cat_meme.gif",
+};
+
+/* =====================================================================
+   BASE DATA
+   ===================================================================== */
+const PERIODS = [
+  { y: [1956, 1963], name: "Postwar democracy",
+    br: "Kubitschek promises “fifty years of progress in five”. Brasília is inaugurated in 1960.",
+    eu: "Treaties of Rome, 1957. In 1956 Lugano hosts the first Eurovision Song Contest." },
+  { y: [1964, 1968], name: "Coup and consolidation",
+    br: "1 April 1964: the military seizes power. In December 1968, AI-5 suspends basic rights.",
+    eu: "1968: student revolt in Paris, the Prague Spring, and its end under Soviet tanks." },
+  { y: [1969, 1974], name: "Hard line",
+    br: "The “years of lead”: censorship, torture, exile. Song lyrics, too, must pass the censors.",
+    eu: "25 April 1974: Portugal’s Eurovision entry “E Depois do Adeus” plays on the radio. It is the signal for the Carnation Revolution." },
+  { y: [1975, 1984], name: "Transitions",
+    br: "A slow opening: amnesty in 1979. In 1984 millions demand “Diretas Já”, direct elections now.",
+    eu: "Portugal, Greece and Spain become democracies." },
+  { y: [1985, 1991], name: "Redemocratization and Cold War end",
+    br: "Military rule ends in 1985; a new constitution follows in 1988. In 1989 Beija-Flor’s Christ as a beggar is banned. The school covers it: “Mesmo proibido, olhai por nós” (Even forbidden, watch over us).",
+    eu: "The Wall falls in 1989. In 1990 Toto Cutugno wins with “Insieme: 1992”, an anthem to a united Europe." },
+  { y: [1992, 2002], name: "Neoliberal era",
+    br: "Collor impeached in 1992, the Plano Real in 1994, privatizations.",
+    eu: "Maastricht, 1992. After the Eastern Bloc ends, many new countries join Eurovision." },
+  { y: [2003, 2012], name: "Left turn and crisis",
+    br: "Lula becomes president in 2003: social programmes, commodity boom, a new middle class.",
+    eu: "EU enlargement to the east in 2004, financial crisis in 2008, euro crisis." },
+  { y: [2013, 2018], name: "Polarization",
+    br: "Mass protests in June 2013, Dilma Rousseff impeached in 2016, Marielle Franco murdered in 2018.",
+    eu: "Refugee movements in 2015, the Brexit vote in 2016. Jamala wins in 2016 with “1944”, about the deportation of the Crimean Tatars." },
+  { y: [2019, 2023], name: "Right populism and backlash",
+    br: "Bolsonaro governs. In 2019 Mangueira wins with a counter-history of Brazil that also honours Marielle Franco. In 2021 carnival is cancelled.",
+    eu: "Eurovision 2020 is cancelled. In 2022 Ukraine wins, weeks after the full-scale invasion began." },
+];
+const FAMILIES = [
+  ["Feast & laughter", "carnaval folia festa alegria riso", "carnival revelry party joy laughter", 1],
+  ["Masks & characters", "máscara fantasia pierrô palhaço bobo", "mask costume pierrot clown fool", 1],
+  ["Crown & official order", "rei rainha coroa poder lei", "king queen crown power law", 1],
+  ["World upside down", "pobre rico povo liberdade luta", "poor rich people freedom fight", 1],
+  ["Grotesque body, sacred & profane", "corpo carne morte pecado santo", "body flesh death sin saint", 1],
+  ["Identity & belonging", "raiz tradição memória história", "roots tradition memory history", 0],
+  ["Nation & place", "país pátria terra cidade rua", "country homeland land city street", 0],
+  ["Oppression & liberation", "escravidão corrente opressão libertação", "slavery chain oppression liberation", 0],
+  ["Politics & the state", "governo ditadura democracia censura", "government dictatorship democracy censorship", 0],
+  ["Love & intimacy", "amor coração paixão saudade", "love heart passion longing", 0],
+];
+// Real values from analysis/REPORT.md (top TF-IDF words)
+const TOP_CSEC = ["amor", "brasil", "samba", "vida", "rio", "mar", "mundo", "carnaval", "terra", "coração"];
+const TOP_ESC = ["love", "heart", "time", "life", "baby", "feel", "night", "day", "light", "tonight"];
+
+/* Placeholder for Act IV until data.js is built from the notebooks.
+   SEMANTIC_DATA.story = { stream: { "<word>": { pt, en, CSEC:[9], ESC:[9] } }, top: { CSEC:[{w,fam,pts}], ESC:[{w,fam,pts}] }, periodWord: [ {CSEC, ESC} ×9 ] } */
+function placeholder() {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const curve = (b, a) => PERIODS.map((_, i) => +(Math.max(.5, b + a * Math.sin(i * .9 + r() * 2) + (r() - .5) * b * .5)).toFixed(1));
+  const W = [["liberdade", "freedom"], ["povo", "people"], ["rei", "king"], ["amor", "love"], ["luta", "fight"], ["morte", "death"]];
+  const stream = {}; W.forEach(([pt, en]) => stream[pt] = { pt, en, CSEC: curve(6 + r() * 14, 5), ESC: curve(3 + r() * 10, 4) });
+  return {
+    placeholder: true, stream,
+    top: {
+      CSEC: [["liberdade", "World upside down"], ["rei", "Crown & order"], ["povo", "World upside down"], ["morte", "Grotesque body"], ["terra", "Nation & place"]].map(([w, fam], i) => ({ w, fam, pts: [10, 9.9, 9.8, 9.7, 9.7][i] })),
+      ESC: [["freedom", "World upside down"], ["love", "Love & intimacy"], ["fire", "Probe word"], ["people", "World upside down"], ["home", "Nation & place"]].map(([w, fam], i) => ({ w, fam, pts: [12, 10, 8, 7, 6][i] })),
+    },
+    periodWord: PERIODS.map((_, i) => ({ CSEC: ["festa", "povo", "silêncio", "liberdade", "democracia", "raiz", "comunidade", "luta", "resistência"][i], ESC: ["love", "dream", "boom", "peace", "freedom", "together", "fire", "home", "war"][i] })),
+  };
+}
+const DATA = (window.SEMANTIC_DATA && window.SEMANTIC_DATA.story) || placeholder();
+if (DATA.placeholder) document.body.classList.add("placeholder");
+
+/* =====================================================================
+   SCRIPT: 3 minutes. t = planned seconds per scene. steps = clicks within a scene.
+   ===================================================================== */
+const slot = (id, hint, cls = "") => `<div class="slot ${cls}" data-slot="${id}"><div class="hint">${hint}<br><small>drop an image or video here</small></div><button class="lnk">🔗 Link</button><button class="rm">remove</button></div>`;
+// Small bar chart: songs per 100 that contain the word, one bar per period (real values from notebooks A and B, Colab runs of 1 Dec 2026)
+const spark = (label, vals, color) => {
+  const mx = Math.max(...vals) || 1, f = v => String(v).replace(/\.0$/, "");
+  return `<div class="spk"><span class="sl">${label}</span><div class="sb">${vals.map((v, j) => `<i style="height:${Math.max(3, v / mx * 100)}%;background:var(${color})" title="${PERIODS[j].y[0]}–${PERIODS[j].y[1]}: ${v} per 100 songs"></i>`).join("")}</div><span class="sv">${f(vals[0])} → ${f(vals[vals.length - 1])}</span></div>`;
+};
+// Why this team: one line per person (max. 5 people)
+const TEAM = [
+  { name: "[Name]", brings: "[what they bring, e.g. samba and Brazilian history]" },
+  { name: "[Name]", brings: "[e.g. Portuguese / Spanish lyrics, translation]" },
+  { name: "[Name]", brings: "[e.g. BERT and Word2Vec models, statistics]" },
+  { name: "[Name]", brings: "[e.g. carnival theory, Bakhtin]" },
+];
+// Public demo link shown on the last slide (e.g. GitHub Pages, opens without an account)
+const DEMO_URL = "owiwibea.github.io/samba-eurovision-talk";
+// Which of the nine periods the parade stops at (0 = 1956–63 … 8 = 2019–23). The route still shows all nine.
+const SHOW_PERIODS = [2];
+const SCENES = [
+  { id: "opener", act: "Prologue", t: 10,
+    html: `<div class="bg">${slot("opener", "Big image: the Sapucaí at night, parade in full colour")}</div>
+      <div class="opener-cat" title="click me" role="button" aria-label="Carnival cat: click to turn it upside down"><div class="slot" data-slot="cat"><div class="hint">Your own cat meme<br><small>drop an image or GIF here (press E first)</small></div><button class="lnk">🔗 Link</button><button class="rm">remove</button></div><div class="flipper"><svg viewBox="-10 -30 220 300" aria-hidden="true"><g class="dancer">
+      <g class="feathers">
+        <path d="M100 70 C70 20 40 10 30 30 C50 40 70 55 92 74Z" fill="#ff2e88"/>
+        <path d="M100 70 C85 10 70 -10 58 4 C72 20 84 45 96 72Z" fill="#ffc21a"/>
+        <path d="M100 70 C100 5 100 -18 100 -18 C100 -18 108 20 104 72Z" fill="#00d1b2"/>
+        <path d="M100 70 C115 10 130 -10 142 4 C128 20 116 45 104 72Z" fill="#8f5bff"/>
+        <path d="M100 70 C130 20 160 10 170 30 C150 40 130 55 108 74Z" fill="#ff6a1a"/>
+      </g>
+      <path class="tail" d="M150 250 C190 240 196 200 178 178 C172 172 166 176 170 184 C182 204 172 230 146 236Z" fill="#f29a3a"/>
+      <ellipse cx="100" cy="196" rx="58" ry="60" fill="#f6a645"/>
+      <ellipse cx="100" cy="210" rx="32" ry="38" fill="#ffe3bf"/>
+      <path d="M62 92 L54 44 L88 74Z M138 92 L146 44 L112 74Z" fill="#f6a645"/>
+      <path d="M66 86 L61 56 L82 76Z M134 86 L139 56 L118 76Z" fill="#ff9fc4"/>
+      <ellipse cx="100" cy="112" rx="50" ry="44" fill="#f6a645"/>
+      <rect x="62" y="72" width="76" height="10" rx="5" fill="#ffc21a" stroke="#c98a00" stroke-width="2"/>
+      <circle cx="100" cy="77" r="6" fill="#00d1b2" stroke="#fff" stroke-width="2"/>
+      <path d="M70 96 L86 104 M130 96 L114 104" stroke="#d9771f" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="82" cy="112" rx="9" ry="11" fill="#fff"/><ellipse cx="118" cy="112" rx="9" ry="11" fill="#fff"/>
+      <circle cx="83" cy="114" r="6" fill="#1a0d08"/><circle cx="119" cy="114" r="6" fill="#1a0d08"/>
+      <circle cx="85" cy="111" r="2" fill="#fff"/><circle cx="121" cy="111" r="2" fill="#fff"/>
+      <path d="M95 126 L105 126 L100 132Z" fill="#ff5c8a"/>
+      <path d="M100 132 C96 140 88 140 86 135 M100 132 C104 140 112 140 114 135" stroke="#1a0d08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M78 128 L48 122 M78 133 L46 136 M122 128 L152 122 M122 133 L154 136" stroke="#1a0d08" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="78" cy="252" rx="16" ry="9" fill="#f6a645"/><ellipse cx="122" cy="252" rx="16" ry="9" fill="#f6a645"/>
+      <path d="M44 170 C20 150 22 128 30 120" stroke="#f6a645" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M156 170 C180 150 178 128 170 120" stroke="#f6a645" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M22 120 L30 104 L38 120Z" fill="#ffc21a"/><path d="M162 120 L170 104 L178 120Z" fill="#ffc21a"/>
+    </g></svg></div><div class="say">Douze points for the cat</div></div>
+      <div class="w-full" style="align-self:flex-end">
+        <h1 class="mega auto">Once a year,<br><span class="grad">the world turns upside down.</span></h1>
+        <p class="lead auto2">Rio de Janeiro, carnival. Beggars become kings, kings become fools. And every samba school sings a story about its country.</p>
+      </div>`,
+    notes: "Start calmly. Let the image work. “Once a year, the world turns upside down.” Pause." },
+
+  { id: "bakhtin", skip: true, act: "Act I · Carnival", t: 15, color: "--act1",
+    html: `<div class="bg side">${slot("bakhtin", "Image: masks, feathers, faces in the parade")}</div>
+      <div class="w-full">
+        <div class="act-tag auto" style="color:var(--act1)">Act I · The theory</div>
+        <div class="quote auto2"><span class="q">“</span>Carnival is the people’s second life, organized on the basis of laughter.<span class="q">”</span></div>
+        <div class="cite auto3">Mikhail Bakhtin, <i>Rabelais and His World</i> (1965)</div>
+      </div>`,
+    notes: "Bakhtin: for a short time, carnival suspends the official order. Hierarchies no longer count, everyone is equal, the sacred is laughed at." },
+
+  { id: "categories", act: "Act I · Carnival", t: 20, color: "--act1", steps: 1,
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act1)">Act I · When is language carnivalesque?</div>
+        <h2 class="mid auto2">Bakhtin’s four <span class="grad">carnival categories</span></h2>
+        <div class="cats">
+          ${[
+            ["c1", "Free & familiar contact", "Distances shrink. Rank, class, age and wealth stop counting.", "povo · folia · comunidade", "→ families 1 & 4: feast, world upside down",
+             `<circle cx="17" cy="14" r="6"/><circle cx="31" cy="14" r="6"/><path d="M6 40c0-8 5-14 11-14s9 4 9 4 3-4 9-4 11 6 11 14"/>`],
+            ["c2", "Eccentricity", "Direct, but exaggerated: half real, half performed.", "fantasia · máscara · loucura", "→ family 2: masks & characters",
+             `<path d="M6 14c6-4 12-4 18 0 6-4 12-4 18 0 0 12-6 20-18 20S6 26 6 14z"/><circle cx="16" cy="19" r="3"/><circle cx="32" cy="19" r="3"/><path d="M18 27c4 3 8 3 12 0"/>`],
+            ["c3", "Disharmonies", "Opposites side by side: sacred and profane, high and low, wisdom and folly.", "santo / pecado · rei / bobo", "→ family 5: grotesque body, sacred & profane",
+             `<circle cx="24" cy="24" r="18"/><path d="M24 6a9 9 0 0 1 0 18 9 9 0 0 0 0 18"/><circle cx="24" cy="15" r="2.5"/><circle cx="24" cy="33" r="2.5"/>`],
+            ["c4", "Profanation", "Parody and mockery of the sacred, of national symbols and of authority.", "rei · igreja · poder · lei", "→ family 3: crown & official order",
+             `<g transform="rotate(-18 24 24)"><path d="M8 34 6 14l10 8 8-12 8 12 10-8-2 20z"/><path d="M8 40h32"/></g>`],
+          ].map(([c, t, d, ex, fam, ico], i) => `<div class="cat ${c}" style="animation-delay:${.5 + i * .18}s">
+            <svg viewBox="0 0 48 48" aria-hidden="true">${ico}</svg>
+            <div class="num">${i + 1}</div><h3>${t}</h3><p>${d}</p><div class="ex">${ex}</div>
+            <div class="cfam reveal" data-step="1">${fam}</div></div>`).join("")}
+        </div>
+        <div class="extra reveal" data-step="1">
+          <span><b>Carnival acts</b> mock coronation · dethronement of the king</span>
+          <span><b>Images</b> ambivalence · fire · laughter</span>
+          <span><b>Spaces</b> street · square · tavern</span>
+          <span class="src">Bakhtin 1987; 2019</span>
+        </div>
+      </div>`,
+    notes: "For Bakhtin, language is carnivalesque when it has four things: free contact across rank, eccentric exaggeration, opposites side by side, and profanation of authority. Click 1: each category gives us one or two of our word families. That is why we chose them." },
+
+  { id: "inversion", skip: true, act: "Act I · Carnival", t: 12, color: "--act1", steps: 2,
+    html: `<div class="w-full center">
+        <div class="act-tag auto" style="color:var(--act1)">Act I · The inversion</div>
+        <h2 class="big auto2">Crowning and <span class="grad">decrowning</span></h2>
+        <div class="flips">
+          <div class="flip"><div class="front">rei<small>king</small></div><div class="back">bobo<small>fool</small></div></div>
+          <div class="flip"><div class="front">rico<small>rich</small></div><div class="back">pobre<small>poor</small></div></div>
+          <div class="flip"><div class="front">ordem<small>order</small></div><div class="back">folia<small>revelry</small></div></div>
+          <div class="flip"><div class="front">santo<small>sacred</small></div><div class="back">pecado<small>sin</small></div></div>
+        </div>
+        <div class="flip-cap reveal" data-step="2">In carnival, the fool is crowned and the king is dethroned. The question: can we <b>measure</b> that in the words of the songs?</div>
+      </div>`,
+    onStep(el, k) { el.querySelectorAll(".flip").forEach((f, i) => setTimeout(() => f.classList.toggle("on", k >= 1), i * 180)); },
+    notes: "Click 1: the cards flip, king becomes fool, rich becomes poor. Click 2: the question. Can we measure the inversion in song lyrics? (This is Bakhtin’s mock coronation and dethronement.)" },
+
+  { id: "families", skip: true, act: "Act I · Carnival", t: 22, color: "--act1", steps: 2,
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act1)">Act I · Our toolkit</div>
+        <h2 class="mid auto2">100 words in 10 families</h2>
+        <div class="fams">
+          <div class="carn reveal" data-step="1"><h4 style="color:var(--pink)">Carnival after Bakhtin: the world upside down</h4>
+            ${FAMILIES.map((f, i) => f[3] ? `<div class="fam"><span class="n">${i + 1}</span><b>${f[0]}</b><span class="ex">${f[1].split(" ").join(" · ")}</span></div>` : "").join("")}</div>
+          <div class="soc reveal" data-step="2"><h4 style="color:var(--teal)">Society: the world that gets turned over</h4>
+            ${FAMILIES.map((f, i) => !f[3] ? `<div class="fam"><span class="n">${i + 1}</span><b>${f[0]}</b><span class="ex">${f[1].split(" ").join(" · ")}</span></div>` : "").join("")}</div>
+        </div>
+      </div>`,
+    notes: "Click 1: five families come straight from Bakhtin’s motifs: laughter, masks, crowning/decrowning, the world upside down, the grotesque body. Click 2: five families describe the reality carnival answers to: identity, nation, oppression, politics, love. We track all 100 words in both corpora." },
+
+  { id: "question", skip: true, act: "Act I · Carnival", t: 8, color: "--act1",
+    html: `<div class="bg">${slot("question", "Image: a float caricaturing an authority")}</div>
+      <div class="w-full center">
+        <h2 class="big auto">Does carnival mirror politics,<br><span class="grad">or turn it upside down?</span></h2>
+      </div>`,
+    notes: "The guiding question. Then straight into the parade: 67 years, 9 periods, Brazil left, Europe right. One sentence per period." },
+
+  { id: "act2", skip: true, act: "Act II · Desfile", t: 10, color: "--act2",
+    html: `<div class="bg">${slot("act2", "Image: the parade from above, the long avenue")}</div>
+      <div class="w-full">
+        <div class="act-tag auto" style="color:var(--act2)">Act II · The parade</div>
+        <h2 class="mega auto2">67 years.<br><span class="grad">9 periods.</span></h2>
+        <p class="lead auto3">Brazil and Europe, side by side. From postwar democracy to right populism.</p>
+      </div>`,
+    notes: "Now we move through the periods like a parade: Brazil on the left, Europe on the right." },
+
+  ...PERIODS.map((p, i) => ({
+    id: "p" + i, act: "Act II · Desfile", t: 10, h: true, skip: !SHOW_PERIODS.includes(i), period: i, data: true,
+    html: `<div class="period">
+        <div>
+          <div class="yrs">${p.y[0]}<span>–${String(p.y[1]).slice(2)}</span></div>
+          <div class="pname">${p.name}</div>
+          <div class="two"><div class="br"><b>Brazil</b>${p.br}</div><div class="eu"><b>Europe</b>${p.eu}</div></div>
+          <div class="datum">Word of the period: <b>${DATA.periodWord[i].CSEC}</b> in samba · <b>${DATA.periodWord[i].ESC}</b> at Eurovision</div>
+        </div>
+        <div class="pics">${slot("p" + i + "a", `Image ${p.y[0]}–${p.y[1]}: desfile / Brazil`)}${slot("p" + i + "b", "Image: a Eurovision performance of the time", "s2")}</div>
+      </div>`,
+    notes: ["Start: optimism, Brasília. Eurovision begins.", "The coup. What happens to laughter when the military rules?", "The harshest censorship. And in Europe, a Eurovision song starts a revolution!", "A slow opening, Diretas Já.", "Democracy returns. Beija-Flor 1989: a banned Christ, covered up, and still on the avenue. That is carnival!", "Markets and globalization. New countries at Eurovision.", "Lula, the boom, then the crisis in Europe.", "Polarization, Marielle. Jamala shows Eurovision can be political after all.", "Bolsonaro, and Mangueira 2019: carnival writes history from below. The pandemic."][i] })),
+
+  { id: "act3", act: "Act III · Why Eurovision?", t: 12, color: "--act3", steps: 2,
+    html: `<div class="duel">
+        <div class="side l">${slot("duel-l", "Image: a samba school on the avenue")}
+          <h3>Samba-enredo</h3><div class="sub">Rio de Janeiro · in competition since 1932</div>
+          <ul class="reveal" data-step="1">
+            <li><small>Who competes?</small>Samba schools from the neighbourhoods</li>
+            <li><small>The rule</small>Every song <b>must</b> tell a story, the enredo</li>
+            <li><small>Our corpus</small>1,073 songs, in Portuguese</li>
+          </ul></div>
+        <div class="side r">${slot("duel-r", "Image: the Eurovision stage, light show")}
+          <h3>Eurovision</h3><div class="sub">Europe · since 1956</div>
+          <ul class="reveal" data-step="1">
+            <li><small>Who competes?</small>Nations</li>
+            <li><small>The rule</small>Political messages are <b>banned</b></li>
+            <li><small>Our corpus</small>1,721 songs, translated into English for the analysis</li>
+          </ul></div>
+      </div>
+      <div class="punch reveal" data-step="2">One contest <span class="grad2">must</span> tell a story.<br>The other <span class="grad">must not</span> be political.</div>`,
+    notes: "Why Eurovision? Both are contests with juries, spectacle and a mass audience, but under opposite rules. Eurovision is our control group: a festival that is officially meant to be apolitical." },
+
+  { id: "words", skip: true, act: "Act III · Why Eurovision?", t: 12, color: "--act3",
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act3)">Act III · What they sing</div>
+        <h2 class="mid auto2">The most typical words of each corpus</h2>
+        <div class="cloud">
+          <div class="col"><h4><span class="dot" style="background:var(--csec)"></span>Samba-enredo</h4><div class="words">${TOP_CSEC.map((w, i) => `<span style="font-size:${64 - i * 4.2}px;transition-delay:${.4 + i * .09}s">${w}</span>`).join("")}</div></div>
+          <div class="col"><h4><span class="dot" style="background:var(--esc)"></span>Eurovision (English)</h4><div class="words">${TOP_ESC.map((w, i) => `<span style="font-size:${64 - i * 4.2}px;transition-delay:${.4 + i * .09}s">${w}</span>`).join("")}</div></div>
+        </div>
+        <p class="lead auto3" style="max-width:70ch">Both sing about love. But samba sings about <b style="color:var(--ink)">Brazil, the land and the world</b>, Eurovision about <b style="color:var(--ink)">the night, feelings and tonight</b>.</p>
+      </div>`,
+    notes: "Real numbers from analysis/REPORT.md (TF-IDF). Love tops both lists. After that the worlds split: nation versus night." },
+
+  { id: "stream", skip: true, act: "Act IV · Results", t: 20, color: "--act4", data: true,
+    html: `<div class="chart-wrap">
+        <div class="act-tag auto" style="color:var(--act4)">Act IV · What shifts</div>
+        <h2 class="mid auto2" id="stream-title"></h2>
+        <div class="chips" id="stream-chips"></div>
+        <div id="stream"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--csec)"></i>Samba-enredo</span><span><i class="dot" style="background:var(--esc)"></i>Eurovision</span><span>Band width = songs per 100 containing the word</span></div>
+      </div>`,
+    onEnter() { drawStream(); },
+    notes: "Tell the main story here: does the word rise in samba when politics gets tight? Does Eurovision stay flat? Pick a word in advance, e.g. liberdade/freedom." },
+
+  { id: "points", skip: true, act: "Act IV · Results", t: 18, color: "--act4", steps: 3, data: true,
+    html: `<div class="w-full center">
+        <div class="act-tag auto" style="color:var(--act4)">Act IV · The jury vote</div>
+        <h2 class="mid auto2">Which word changed the most?</h2>
+        <div class="boards" style="text-align:left">
+          <div class="board"><div class="bt"><b style="color:#8cc4ff">Samba · Apuração</b><span>Jury score</span></div><div id="board-CSEC"></div></div>
+          <div class="board"><div class="bt"><b style="color:#ffb183">Eurovision · Jury</b><span>Points</span></div><div id="board-ESC"></div></div>
+        </div>
+        <div class="shout" id="shout"></div>
+      </div>`,
+    onStep(el, k) { drawBoards(k); },
+    notes: "Click 1: places 2–5 on both boards. Click 2: “Nota dez!” Click 3: “Douze points!” Confetti." },
+
+  { id: "check", act: "The check · Discovery", t: 30, color: "--act3",
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act3)">The check · Focus area: discovery</div>
+        <h2 class="mid auto2">Can our method <span class="grad2">discover</span> when carnival words change meaning?</h2>
+        <div class="check3 auto3">
+          <div><h4>What we tested</h4><p>100 words in 10 families (Bakhtin + society) across 9 political periods, 1956–2023.</p>
+            <p class="sm"><b>900</b> sambas · <b>1,716</b> Eurovision songs</p></div>
+          <div><h4>How</h4><p><b>A:</b> BERT reads every use in context and groups it into usages; 1,000 song-level permutations.<br><b>B:</b> one word space per period (compass Word2Vec); 49 permutations.<br>Benjamini-Hochberg correction.</p></div>
+          <div class="res"><h4>What came out · significant changes of meaning</h4>
+            <table class="rt">
+              <tr><th></th><th>Samba</th><th>Eurovision</th></tr>
+              <tr><td>from one period to the next</td><td><b>1</b> / 208</td><td><b>0</b> / 198</td></tr>
+              <tr class="hl"><td>first vs last period, 67 years apart</td><td><b>5</b> / 8</td><td><b>0</b> / 15</td></tr>
+            </table>
+            <p class="sm">All found by method A; method B finds nothing in either corpus. Word <b>frequencies</b> do shift significantly in both.</p>
+          </div>
+        </div>
+        <p class="take auto3">Meaning moves <b>slowly</b>: invisible from one period to the next, visible across 67 years, and only in samba.</p>
+      </div>`,
+    notes: "Focus: discovery. Between neighbouring periods almost nothing changes significantly. Compare the first and the last period, 67 years apart, and 5 of the 8 testable samba words have changed their usages; Eurovision, none. Meaning moves slowly." },
+
+  { id: "discover", act: "The check · Discovery", t: 32, color: "--act3",
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act3)">What it discovers</div>
+        <h2 class="mid auto2">Two contests, <span class="grad">two directions</span></h2>
+        <div class="disc2">
+          <div class="dcard s" style="animation-delay:.5s">
+            <div class="dk">Samba</div>
+            <div class="dh">“negro”: from slavery to resistance</div>
+            <div class="nb"><span class="yr">1956–63</span><span><b>cativeiro</b> · <b>senzala</b> · <b>escravidão</b> · <b>sofrimento</b> · <b>açúcar</b></span></div>
+            <div class="nb"><span class="yr">2003–12</span><span><b>zumbi</b> · <b>nagô</b> · quilombo · bravura · corrente</span></div>
+            <div class="sp">${spark("axé", [0, 0, 0, 3.1, 3.9, 8.6, 6.0, 13.3, 19.7], "--csec")}${spark("favela", [0, 0, 0, 0.8, 1.0, 0, 1.8, 4.1, 11.3], "--csec")}</div>
+            <p><i>axé</i>, <i>tambor</i> and <i>favela</i> are the words of the 2020s; <i>brasil</i> was the word of the 1950s (z = +14).</p>
+          </div>
+          <div class="dcard e" style="animation-delay:.7s">
+            <div class="dk">Eurovision</div>
+            <div class="dh">The carnival words go missing</div>
+            <p>Masks and characters stay near <b>0</b> per 100 songs in every period. The most typical words: <b>longing · tenderness · sorrow · loneliness · tears</b>.</p>
+            <div class="sp">${spark("fire", [2.8, 5.8, 9.3, 5.3, 8.1, 8.0, 9.6, 13.6, 17.7], "--esc")}${spark("love", [59.4, 66.3, 66.0, 47.9, 52.7, 60.8, 55.3, 52.7, 42.4], "--esc")}</div>
+            <p>An arc: songs about <b>singing</b> (1975–84) → <b>dance</b> floors (2003–12) → <b>fire</b> (2019–23).</p>
+          </div>
+        </div>
+        <p class="note2 auto3">Neighbours: method B, bold = stable across 20 bootstrap replicas. Bars: songs per 100 that contain the word, 1956 → 2023. Descriptive, not a test of meaning.</p>
+      </div>`,
+    notes: "Samba: the nearest neighbours of negro move from slavery words to resistance, Zumbi and quilombo; axé and favela climb in the 2020s. Eurovision: the carnival vocabulary is simply absent; what rises is fire, what falls is love." },
+
+  { id: "limits", act: "Limits", t: 30, color: "--act1",
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act1)">Limits · what doesn’t work (yet)</div>
+        <h2 class="mid auto2">Where our check <span class="grad">fails</span></h2>
+        <div class="limits">
+          <ul class="auto3">
+            <li><b>Method B can’t find anything as run.</b> With 49 permutations the smallest p is 0.02; after correcting for ~210 tests, nothing can pass. It needs 199–999 permutations or tests fixed in advance.</li>
+            <li><b>Eurovision is read in English translation,</b> and the share of songs originally in English rises from 7 % to 77 %. Rising <i>fire</i> may be pop English, not politics.</li>
+            <li><b>Most words are too rare:</b> only 41 (samba) and 33 (Eurovision) of 100 family words can be tested.</li>
+            <li><b>Neighbours are shaky:</b> in samba only 13 % stay stable across bootstrap replicas, and the two methods barely agree (ρ = 0.07 samba, 0.20 Eurovision).</li>
+          </ul>
+          <div class="fail auto3">
+            <div class="ft">Failure case</div>
+            <div class="fq">“Power to the bees”</div>
+            <p>A “political power” usage in Eurovision: 11 uses, but only <b>2 songs</b>. One is the UK 1973 entry, whose title is “Power to All Our Friends”. The lyric in the data looks wrong, and our method built a usage on it.</p>
+          </div>
+        </div>
+      </div>`,
+    notes: "Say it plainly: method B as configured cannot reach significance. Translation is a strong confound. Most words are too rare, neighbours are unstable, the methods disagree. And a failure the method itself surfaced: a usage built on a broken lyric." },
+
+  { id: "team", act: "Why this team", t: 12, color: "--act2",
+    html: `<div class="w-full">
+        <div class="act-tag auto" style="color:var(--act2)">Why this team</div>
+        <h2 class="mid auto2">Carnival, languages and models <span class="grad">in one room</span></h2>
+        <div class="team auto3">${TEAM.map(m => `<div class="member"><b>${m.name}</b><span>${m.brings}</span></div>`).join("")}</div>
+      </div>`,
+    notes: "One sentence: what this mix of people made possible that none of us could have done alone." },
+
+  { id: "giro", act: "The twist", t: 15, cls: "giro", steps: 4,
+    html: `<div class="inner">
+        <div class="tag auto">The twist</div>
+        <h2><span class="reveal" data-step="0">The world upside down</span><span class="reveal" data-step="1">doesn’t disappear.</span><span class="reveal" data-step="2">It changes language.</span></h2>
+        <p class="reveal" data-step="3">On the Sapucaí, carnival inversion turns political: the king leaves the court of Momo and enters the terreiro, and freedom stops being a decree and becomes a struggle. At Eurovision, carnival takes refuge in the intimate: the crown moves to the heart, and freedom leaves the sky to cross borders.</p>
+        <p class="reveal" data-step="4">Two choirs that, by opposite paths, end up singing the same thing: <span class="voz">who gets a voice</span>.</p>
+        <span class="hyp reveal" data-step="4">Hypothesis: our neighbours and frequencies point this way; the significance tests do not prove it yet</span>
+      </div>`,
+    notes: "The turn. Clicks 1–2: line by line, slowly. Click 3: samba turns political, Eurovision turns intimate. Click 4: “who gets a voice”, pause, look at the audience." },
+
+  { id: "finale", act: "Finale", t: 6,
+    html: `<div class="bg">${slot("finale", "Closing image or video: confetti, finale, audience")}</div>
+      <div class="w-full center">
+        <h2 class="mega auto"><span class="grad">Obrigado.</span> Gracias. Thank you.</h2>
+        <p class="lead auto2" style="margin-left:auto;margin-right:auto">Try it yourself: <b style="color:var(--ink)">${DEMO_URL}</b><br>samba-enredo-corpus · Hackathon Graz 2026</p>
+      </div>`,
+    notes: "Say thank you. For questions: open explorer.html." },
+].filter(s => !s.skip);   // skip: true hides a scene (kept for a longer version of the talk)
+const TOTAL = SCENES.reduce((a, x) => a + x.t, 0);
+
+/* =====================================================================
+   ENGINE
+   ===================================================================== */
+const stage = document.getElementById("stage");
+SCENES.forEach((s, i) => {
+  const d = document.createElement("section"); d.className = "scene" + (s.h ? " h" : "") + (s.cls ? " " + s.cls : ""); d.id = "s-" + s.id; d.innerHTML = s.html; stage.appendChild(d); s.el = d;
+});
+const route = document.getElementById("route");
+PERIODS.forEach((p, i) => {
+  const st = document.createElement("div"); st.className = "stop"; st.style.left = (i / 8 * 100) + "%";
+  st.innerHTML = `<span>${p.y[0]}</span><i></i>`; route.appendChild(st);
+});
+let cur = 0, step = 0;
+function go(i, k = 0) {
+  i = Math.max(0, Math.min(SCENES.length - 1, i));
+  const prev = cur; cur = i; step = k;
+  SCENES.forEach((s, j) => { s.el.classList.toggle("active", j === i); s.el.classList.toggle("past", j < i); });
+  const s = SCENES[i];
+  // reveal steps
+  s.el.querySelectorAll("[data-step]").forEach(n => n.classList.toggle("on", +n.dataset.step <= step));
+  if (s.onStep) s.onStep(s.el, step);
+  if (s.onEnter && (prev !== i || k === 0)) s.onEnter(s.el);
+  // route for Act II
+  const onRoute = s.period != null;
+  route.classList.toggle("on", onRoute);
+  if (onRoute) {
+    route.querySelector(".fill").style.width = (s.period / 8 * 100) + "%";
+    route.querySelectorAll(".stop").forEach((st, j) => { st.classList.toggle("done", j <= s.period); st.classList.toggle("cur", j === s.period); st.classList.toggle("off", !SHOW_PERIODS.includes(j)); });
+  }
+  document.body.classList.toggle("data-scene", !!s.data);
+  document.body.classList.toggle("giro-on", s.id === "giro");
+  if (prev !== i || !mediaSynced) syncMedia();
+  const total = TOTAL, done = SCENES.slice(0, i).reduce((a, x) => a + x.t, 0);
+  document.getElementById("actlabel").innerHTML = `${s.act}<span class="left"> · ${i + 1}/${SCENES.length} · ${i === SCENES.length - 1 ? "last scene" : mmss(total - done) + " left"}</span>`;
+  document.getElementById("actlabel").style.color = s.color ? `var(${s.color})` : "";
+  document.getElementById("progress").style.width = ((i + (s.steps ? step / (s.steps + 1) : 0)) / (SCENES.length - 1) * 100) + "%";
+  const planned = SCENES.slice(0, i).reduce((a, x) => a + x.t, 0);
+  document.getElementById("notes").innerHTML = `<b>${i + 1}/${SCENES.length} · ${s.act}</b> · planned from ${mmss(planned)} · ${s.t} s<br>${s.notes || ""}`;
+  history.replaceState(null, "", "#" + s.id + (step ? "." + step : ""));
+  if (!t0 && i > 0) t0 = Date.now();
+}
+function next() { const s = SCENES[cur]; if (s.steps && step < s.steps) go(cur, step + 1); else if (cur < SCENES.length - 1) go(cur + 1, 0); }
+function prev() { const s = SCENES[cur]; if (s.steps && step > 0) go(cur, step - 1); else if (cur > 0) { const p = SCENES[cur - 1]; go(cur - 1, p.steps || 0); } }
+const mmss = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+let t0 = 0;
+setInterval(() => { const el = document.getElementById("timer"); const e = t0 ? (Date.now() - t0) / 1000 : 0; el.textContent = `${mmss(e)} / ${mmss(TOTAL)}`; el.classList.toggle("late", e > TOTAL); }, 500);
+
+/* ---------- the carnival cat on the opening slide: click flips it upside down ---------- */
+document.addEventListener("click", e => {
+  const c = e.target.closest(".opener-cat");
+  if (!c || e.target.closest("button") || document.body.classList.contains("edit")) return;
+  c.classList.toggle("flipped");
+  if (c.classList.contains("flipped")) setTimeout(burst, 650);
+});
+
+addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input")) return;
+  const k = e.key;
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === "Home") go(0); else if (k === "End") go(SCENES.length - 1);
+  else if (k === "f" || k === "F") toggleFull();
+  else if (k === "n" || k === "N") document.body.classList.toggle("notes-on");
+  else if (k === "e" || k === "E") document.body.classList.toggle("edit");
+  else if (k === "m" || k === "M") toggleSound();
+  else if (k === "?") document.getElementById("help").classList.toggle("on");
+  else if (k === "Escape") document.getElementById("help").classList.remove("on");
+});
+document.getElementById("help").onclick = () => document.getElementById("help").classList.remove("on");
+document.getElementById("b-next").onclick = next; document.getElementById("b-prev").onclick = prev;
+document.getElementById("b-notes").onclick = () => document.body.classList.toggle("notes-on");
+document.getElementById("b-edit").onclick = () => document.body.classList.toggle("edit");
+document.getElementById("b-full").onclick = toggleFull;
+document.getElementById("b-sound").onclick = toggleSound;
+function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+
+/* =====================================================================
+   MEDIA SLOTS (drag & drop, stored in IndexedDB)
+   ===================================================================== */
+const DB = {
+  db: null,
+  open() { return this.db ? Promise.resolve(this.db) : new Promise((res, rej) => { const r = indexedDB.open("die-welt-steht-kopf", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("slots"); r.onsuccess = () => res(this.db = r.result); r.onerror = () => rej(r.error); }); },
+  async run(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction("slots", mode); const q = fn(t.objectStore("slots")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); },
+  get(k) { return this.run("readonly", s => s.get(k)); }, set(k, v) { return this.run("readwrite", s => s.put(v, k)); }, del(k) { return this.run("readwrite", s => s.delete(k)); },
+};
+const ytId = u => (String(u).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/|youtube\.com\/embed\/)([\w-]{6,})/) || [])[1];
+function kindOf(src, type) {
+  if (type) return type.startsWith("video") ? "video" : "image";
+  if (ytId(src)) return "youtube";
+  return /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(src) ? "video" : "image";
+}
+function fill(slotEl, src, type) {
+  slotEl.querySelectorAll("img,video,iframe").forEach(n => n.remove());
+  if (!src) { slotEl.classList.remove("filled"); return; }
+  const kind = kindOf(src, type); let m;
+  if (kind === "youtube") {
+    const id = ytId(src), { start, end } = ytTimes(src);
+    m = document.createElement("iframe");
+    // with an end time the clip start→end is looped by syncMedia; without one the whole video loops
+    m.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&enablejsapi=1&start=${start}`
+          + (end ? `&end=${end}` : `&loop=1&playlist=${id}`);
+    m.allow = "autoplay; encrypted-media"; m.dataset.yt = "1"; m.dataset.start = start; if (end) m.dataset.end = end;
+  } else if (kind === "video") {
+    m = document.createElement("video"); m.src = src; m.muted = true; m.loop = true; m.playsInline = true; m.preload = "auto";
+  } else { m = document.createElement("img"); m.src = src; m.alt = ""; }
+  slotEl.prepend(m); slotEl.classList.add("filled");
+  syncMedia();
+}
+// videos only play in the active scene and restart when it is entered
+let soundOn = false, mediaSynced = false;
+const yt = (f, func, args = []) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+// YouTube clip times from the link: t=95, t=1m35s or start=95, plus our own end=105 (seconds or 1m45s)
+function ytTimes(u) {
+  const sec = v => { if (!v) return 0; const m = String(v).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+  const q = String(u).split(/[?#]/).slice(1).join("&");
+  const get = k => (q.match(new RegExp("(?:^|&)" + k + "=([^&]+)")) || [])[1];
+  const start = sec(get("start") || get("t")), end = sec(get("end"));
+  return { start, end: end > start ? end : 0 };
+}
+function syncMedia() {
+  mediaSynced = true;
+  SCENES.forEach((s, j) => {
+    const active = j === cur;
+    s.el.querySelectorAll("video").forEach(v => {
+      v.muted = !soundOn;
+      if (active) { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } } else v.pause();
+    });
+    s.el.querySelectorAll("iframe[data-yt]").forEach(f => {
+      const start = +f.dataset.start || 0, end = +f.dataset.end || 0;
+      const send = () => {
+        yt(f, soundOn && active ? "unMute" : "mute");
+        if (!active) { yt(f, "pauseVideo"); clearInterval(f._loop); f._on = false; return; }
+        if (!f._on) {                       // entering the scene: start the clip from the beginning
+          f._on = true; yt(f, "seekTo", [start, true]); yt(f, "playVideo");
+          clearInterval(f._loop);
+          if (end) f._loop = setInterval(() => { yt(f, "seekTo", [start, true]); yt(f, "playVideo"); }, (end - start) * 1000);
+        }
+      };
+      send();
+      // the player needs a moment after loading before it accepts commands: send them again
+      f.onload = () => { [800, 2500].forEach(ms => setTimeout(() => { f._on = false; send(); }, ms)); };
+    });
+  });
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  const b = document.getElementById("b-sound"); b.classList.toggle("on", soundOn); b.textContent = soundOn ? "🔊 Sound" : "🔇 Sound";
+  syncMedia();
+}
+async function loadSlots() {
+  for (const sl of document.querySelectorAll(".slot")) {
+    const id = sl.dataset.slot; let v = null;
+    try { v = await DB.get(id); } catch {}
+    if (v instanceof Blob) fill(sl, URL.createObjectURL(v), v.type);
+    else if (v && v.url) fill(sl, v.url);
+    else if (IMAGES[id]) fill(sl, IMAGES[id]);
+  }
+}
+let pickTarget = null; const fileIn = document.getElementById("file-in");
+async function setSlot(sl, file) { if (!file || !/^(image|video)\//.test(file.type)) return; await DB.set(sl.dataset.slot, file); fill(sl, URL.createObjectURL(file), file.type); }
+async function setLink(sl, url) { url = (url || "").trim(); if (!/^https?:\/\//i.test(url)) return; await DB.set(sl.dataset.slot, { url }); fill(sl, url); }
+document.querySelectorAll(".slot").forEach(sl => {
+  sl.addEventListener("dragover", e => { e.preventDefault(); sl.classList.add("over"); });
+  sl.addEventListener("dragleave", () => sl.classList.remove("over"));
+  sl.addEventListener("drop", e => {
+    e.preventDefault(); sl.classList.remove("over");
+    if (e.dataTransfer.files.length) setSlot(sl, e.dataTransfer.files[0]);
+    else setLink(sl, e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text"));
+  });
+  sl.addEventListener("click", e => {
+    if (e.target.classList.contains("rm")) { e.stopPropagation(); DB.del(sl.dataset.slot); fill(sl, IMAGES[sl.dataset.slot] || null); return; }
+    if (e.target.classList.contains("lnk")) { e.stopPropagation(); setLink(sl, prompt("YouTube, video or image link:")); return; }
+    if (document.body.classList.contains("edit")) { pickTarget = sl; fileIn.click(); }
+  });
+});
+fileIn.onchange = () => { if (pickTarget) setSlot(pickTarget, fileIn.files[0]); fileIn.value = ""; };
+// files dropped outside a slot: keep the browser from opening them
+addEventListener("dragover", e => e.preventDefault()); addEventListener("drop", e => e.preventDefault());
+
+/* =====================================================================
+   ACT IV · STREAM (one word, both corpora overlaid)
+   ===================================================================== */
+let streamWord = Object.keys(DATA.stream)[0];
+function drawStream() {
+  const chips = document.getElementById("stream-chips");
+  chips.innerHTML = Object.values(DATA.stream).map(w => `<button class="chip" data-w="${w.pt}" aria-pressed="${w.pt === streamWord}">${w.pt} · ${w.en}</button>`).join("");
+  chips.querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); streamWord = b.dataset.w; drawStream(); });
+  const w = DATA.stream[streamWord];
+  document.getElementById("stream-title").innerHTML = `<span style="color:#8cc4ff">${w.pt}</span> vs <span style="color:#ffb183">${w.en}</span>`;
+  const box = document.getElementById("stream"), W = 1300, H = Math.min(440, innerHeight * .46), m = { l: 30, r: 150, t: 20, b: 40 };
+  const xs = PERIODS.map((_, i) => m.l + i * (W - m.l - m.r) / 8), cy = m.t + (H - m.t - m.b) / 2;
+  const mx = Math.max(...w.CSEC, ...w.ESC), sc = v => v / mx * ((H - m.t - m.b) / 2 - 4);
+  const path = (xs, ys) => monotone(xs, ys);
+  const band = (vals) => { const hi = vals.map(v => cy - sc(v)), lo = vals.map(v => cy + sc(v)); return [path(xs, hi) + "L" + path(xs.slice().reverse(), lo.slice().reverse()).slice(1) + "Z", path(xs, hi), path(xs, lo)]; };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of songs with ${w.pt} / ${w.en} per period">`;
+  xs.forEach((x, i) => svg += `<line class="grid" x1="${x}" x2="${x}" y1="${m.t}" y2="${H - m.b}"/><text class="lbl" x="${x}" y="${H - m.b + 24}" text-anchor="middle">${PERIODS[i].y[0]}</text>`);
+  [["ESC", "--esc"], ["CSEC", "--csec"]].forEach(([c, v]) => {
+    const [a, hi, lo] = band(w[c]);
+    svg += `<path d="${a}" fill="var(${v})" fill-opacity=".34"><animate attributeName="fill-opacity" from="0" to=".34" dur=".8s"/></path><path d="${hi}" fill="none" stroke="var(${v})" stroke-width="2.5"/><path d="${lo}" fill="none" stroke="var(${v})" stroke-width="2.5"/>`;
+  });
+  let ends = [["CSEC", w.pt, "#8cc4ff"], ["ESC", w.en, "#ffb183"]].map(([c, l, col]) => ({ y: cy - sc(w[c][8]), l, col, v: w[c][8] }));
+  if (Math.abs(ends[0].y - ends[1].y) < 22) { const mid = (ends[0].y + ends[1].y) / 2, u = ends[0].y <= ends[1].y ? 0 : 1; ends[u].y = mid - 12; ends[1 - u].y = mid + 12; }
+  ends.forEach(e => svg += `<text class="lbl-b" x="${xs[8] + 16}" y="${e.y}" dominant-baseline="middle" fill="${e.col}" style="fill:${e.col}">${e.l} ${e.v.toLocaleString("en-GB")}</text>`);
+  // hover targets per period
+  xs.forEach((x, i) => svg += `<rect x="${x - (W - m.l - m.r) / 16}" y="0" width="${(W - m.l - m.r) / 8}" height="${H}" fill="transparent"><title>${PERIODS[i].y[0]}–${PERIODS[i].y[1]} · ${PERIODS[i].name}\nSamba: ${w.CSEC[i]} of 100 songs\nESC: ${w.ESC[i]} of 100 songs</title></rect>`);
+  box.innerHTML = svg + "</svg>";
+}
+function monotone(xs, ys) {
+  const n = xs.length, dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = xs[i + 1] - xs[i]; m[i] = (ys[i + 1] - ys[i]) / dx[i]; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]);
+  let d = `M${xs[0]},${ys[0]}`;
+  for (let i = 0; i < n - 1; i++) d += `C${xs[i] + dx[i] / 3},${ys[i] + t[i] * dx[i] / 3} ${xs[i + 1] - dx[i] / 3},${ys[i + 1] - t[i + 1] * dx[i] / 3} ${xs[i + 1]},${ys[i + 1]}`;
+  return d;
+}
+
+/* =====================================================================
+   ACT IV · JURY VOTE (clicks 1–4: places 5–2, click 5: samba winner, click 6: Eurovision winner)
+   ===================================================================== */
+function drawBoards(k) {
+  ["CSEC", "ESC"].forEach(c => {
+    const list = DATA.top[c], box = document.getElementById("board-" + c);
+    if (!box.children.length) box.innerHTML = list.map((r, i) => `<div class="brow" data-i="${i}"><span class="rk">${i + 1}</span><span class="w">${r.w}<small>${r.fam}</small></span><span class="p">${c === "ESC" ? r.pts : r.pts.toLocaleString("en-GB", { minimumFractionDigits: 1 })}</span></div>`).join("");
+    box.querySelectorAll(".brow").forEach(row => {
+      const i = +row.dataset.i;
+      const shown = i >= 1 ? k >= 1 : (c === "CSEC" ? k >= 2 : k >= 3);
+      row.classList.toggle("on", shown); row.classList.toggle("top", i === 0 && shown);
+    });
+  });
+  const sh = document.getElementById("shout");
+  const txt = k >= 3 ? `Douze points: <span class="grad">${DATA.top.ESC[0].w}!</span>` : k >= 2 ? `Nota dez: <span class="grad2">${DATA.top.CSEC[0].w}!</span>` : "";
+  if (sh.dataset.k !== String(k)) { sh.innerHTML = txt; sh.classList.remove("pop"); void sh.offsetWidth; if (txt) { sh.classList.add("pop"); if (k >= 2) burst(); } sh.dataset.k = k; }
+}
+
+/* =====================================================================
+   CONFETTI
+   ===================================================================== */
+const cv = document.getElementById("confetti"), cx = cv.getContext("2d"); let bits = [], anim = 0;
+function burst() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  const cols = ["#ff2e88", "#ffc21a", "#00d1b2", "#8f5bff", "#ff6a1a", "#2fb4ff", "#ffffff"];
+  for (let i = 0; i < 260; i++) bits.push({ x: cv.width / 2 + (Math.random() - .5) * cv.width * .3, y: cv.height * .62, vx: (Math.random() - .5) * 26, vy: -Math.random() * 30 - 10,
+    r: (4 + Math.random() * 7) * devicePixelRatio, c: cols[i % cols.length], a: Math.random() * 6, va: (Math.random() - .5) * .3, life: 0 });
+  if (!anim) tick();
+}
+function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  bits.forEach(b => { b.vy += .7; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.a += b.va; b.life++;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.fillRect(-b.r, -b.r / 3, b.r * 2, b.r / 1.5); cx.restore(); });
+  bits = bits.filter(b => b.y < cv.height + 40 && b.life < 400);
+  anim = bits.length ? requestAnimationFrame(tick) : 0;
+  if (!bits.length) cx.clearRect(0, 0, cv.width, cv.height);
+}
+
+/* ===================================================================== */
+loadSlots();
+const [hid, hstep] = location.hash.slice(1).split(".");
+const start = Math.max(0, SCENES.findIndex(s => s.id === hid));
+go(start, +hstep || 0);
+</script>
+</body>
+</html>
