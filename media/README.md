@@ -42,7 +42,7 @@ Landscape 16:9, at least 1920×1080. Text sits on the left and at the bottom, so
 
 ## Act II: the periods
 
-**At the moment only one period is shown (1969–74).** The links for the other three are already in , so we can switch: change  in  (0 = 1956–63 … 8 = 2019–23). Each extra period adds about 10 seconds to the talk.
+**At the moment only one period is shown (1969–74).** The links for the other three are already in `IMAGES`, so we can switch: change `const SHOW_PERIODS = [2];` in `index.html` (0 = 1956–63 … 8 = 2019–23). Each extra period adds about 10 seconds to the talk.
 
 One samba image (`a`, large) and one Eurovision image (`b`, small) per period, format 4:3.
 
