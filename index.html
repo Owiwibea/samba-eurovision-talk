@@ -380,8 +380,20 @@
    (Media dropped in via drag & drop override these in your own browser.)
    ===================================================================== */
 const IMAGES = {
+  opener: "https://commons.wikimedia.org/wiki/Special:FilePath/Desfile_de_carnaval_na_sapucai_07.jpg",
+  question: "https://upload.wikimedia.org/wikipedia/commons/6/65/Bloco_Popular_Fora_Temer_-_Otros_Carnavales_%E2%80%A2_24-02-2017_%E2%80%A2_Rio_de_Janeiro_%2832314313283%29.jpg",
+  finale: "https://youtu.be/QRUIava4WRM?t=187",              // Conchita Wurst, Rise Like a Phoenix (2014)
+  p2a: "https://youtu.be/b91bMQwTZkU",                       // Salgueiro 1971, Festa para um Rei Negro
+  p2b: "https://youtu.be/MrW6zP161QI",                       // Paulo de Carvalho, E Depois do Adeus (1974)
+  // p4a: Beija-Flor 1989 still missing
+  p4b: "https://youtu.be/JiRppGSF-tI",                       // Toto Cutugno, Insieme: 1992 (1990)
+  p7a: "https://youtu.be/O8NnoBgBhuk?t=9",                   // Paraíso do Tuiuti 2018
+  p7b: "https://youtu.be/wNECV2h-y58?t=137",                 // Jamala, 1944 (2016)
+  p8a: "https://youtu.be/JMSBisBYhOE?t=24",                  // Mangueira 2019
+  p8b: "https://youtu.be/Z8Z51no1TD0",                       // Kalush Orchestra, Stefania (2022)
+  "duel-l": "https://youtu.be/BBWZNgpnvxE",                  // Imperatriz, carnival 2024
+  "duel-r": "https://youtu.be/4xrUFhBjGWg?t=166",           // JJ, Wasted Love (Eurovision 2025)
   // Image:   opener: "media/sapucai_night.jpg",
-  // Video:   opener: "media/desfile_loop.mp4",           (mp4/webm, plays muted in a loop, M = sound)
   // YouTube: "duel-r": "https://www.youtube.com/watch?v=VIDEO_ID&t=95&end=105",  (loops 1:35–1:45; without end= the whole video loops)
   //          YouTube only plays when the page is opened via http(s) (GitHub Pages or a local server), not as a file:// page.
   // Cat on the opening slide: cat: "media/our_cat_meme.gif",
@@ -601,13 +613,12 @@ const SCENES = [
     notes: "Now we move through the periods like a parade: Brazil on the left, Europe on the right." },
 
   ...PERIODS.map((p, i) => ({
-    id: "p" + i, act: "Act II · Desfile", t: 10, h: true, skip: !SHOW_PERIODS.includes(i), period: i, data: true,
+    id: "p" + i, act: "Act II · Desfile", t: 10, h: true, skip: !SHOW_PERIODS.includes(i), period: i,
     html: `<div class="period">
         <div>
           <div class="yrs">${p.y[0]}<span>–${String(p.y[1]).slice(2)}</span></div>
           <div class="pname">${p.name}</div>
           <div class="two"><div class="br"><b>Brazil</b>${p.br}</div><div class="eu"><b>Europe</b>${p.eu}</div></div>
-          <div class="datum">Word of the period: <b>${DATA.periodWord[i].CSEC}</b> in samba · <b>${DATA.periodWord[i].ESC}</b> at Eurovision</div>
         </div>
         <div class="pics">${slot("p" + i + "a", `Image ${p.y[0]}–${p.y[1]}: desfile / Brazil`)}${slot("p" + i + "b", "Image: a Eurovision performance of the time", "s2")}</div>
       </div>`,
@@ -901,12 +912,13 @@ function toggleSound() {
   syncMedia();
 }
 async function loadSlots() {
+  // team media from IMAGES first, right away; media saved in this browser (E mode) then replace them
+  for (const sl of document.querySelectorAll(".slot")) if (IMAGES[sl.dataset.slot]) fill(sl, IMAGES[sl.dataset.slot]);
   for (const sl of document.querySelectorAll(".slot")) {
-    const id = sl.dataset.slot; let v = null;
-    try { v = await DB.get(id); } catch {}
+    let v = null;
+    try { v = await DB.get(sl.dataset.slot); } catch {}
     if (v instanceof Blob) fill(sl, URL.createObjectURL(v), v.type);
     else if (v && v.url) fill(sl, v.url);
-    else if (IMAGES[id]) fill(sl, IMAGES[id]);
   }
 }
 let pickTarget = null; const fileIn = document.getElementById("file-in");

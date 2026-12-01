@@ -40,7 +40,9 @@ Landscape 16:9, at least 1920×1080. Text sits on the left and at the bottom, so
 | `question` | Guiding question | A float caricaturing people in power, e.g. Paraíso do Tuiuti 2018 and its "vampire president" | Photo |
 | `finale` | Thank you | Confetti finale: the Sapucaí at dawn, or a Eurovision winner's moment | **YouTube clip** |
 
-## Act II: the four periods we show
+## Act II: the periods
+
+**At the moment only one period is shown (1969–74).** The links for the other three are already in , so we can switch: change  in  (0 = 1956–63 … 8 = 2019–23). Each extra period adds about 10 seconds to the talk.
 
 One samba image (`a`, large) and one Eurovision image (`b`, small) per period, format 4:3.
 
