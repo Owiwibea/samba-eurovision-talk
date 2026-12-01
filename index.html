@@ -695,12 +695,12 @@ const SCENES = [
               <tr><td>from one period to the next</td><td><b>1</b> / 208</td><td><b>0</b> / 198</td></tr>
               <tr class="hl"><td>first vs last period, 67 years apart</td><td><b>5</b> / 8</td><td><b>0</b> / 15</td></tr>
             </table>
-            <p class="sm">All found by method A; method B finds nothing in either corpus. Word <b>frequencies</b> do shift significantly in both.</p>
+            <p class="sm">Samba changes found by method A. Method B, rerun for Eurovision with 499 permutations: still <b>0 / 15</b> (closest: <i>kiss</i>, q = 0.09). Word <b>frequencies</b> do shift significantly in both.</p>
           </div>
         </div>
         <p class="take auto3">The pipeline <b>transfers</b>. The change of meaning does not: visible across 67 years in samba, absent in Eurovision.</p>
       </div>`,
-    notes: "Our method was built for samba. We moved it unchanged to Eurovision. It runs, but the result differs: across 67 years, 5 of 8 testable samba words change their usages, Eurovision none. Between neighbouring periods almost nothing changes in either." },
+    notes: "Our method was built for samba. We moved it unchanged to Eurovision. It runs, but the result differs: across 67 years, 5 of 8 testable samba words change their usages, Eurovision none. Between neighbouring periods almost nothing changes in either. For Eurovision we checked again with 499 permutations: still none." },
 
   { id: "discover", act: "The check · Discovery", t: 32, color: "--act3",
     html: `<div class="w-full">
@@ -721,7 +721,7 @@ const SCENES = [
         <h2 class="mid auto2">Where our check <span class="grad">fails</span></h2>
         <div class="limits">
           <ul class="auto3">
-            <li><b>Method B can’t find anything as run.</b> With 49 permutations the smallest p is 0.02; after correcting for ~210 tests, nothing can pass. It needs 199–999 permutations or tests fixed in advance.</li>
+            <li><b>Method B could not find anything in its first run:</b> with 49 permutations the smallest p is 0.02, too high after correcting for ~210 tests. We reran Eurovision with 499 permutations, first vs last period, fixed in advance: still 0 of 15. The samba rerun is still missing.</li>
             <li><b>The transfer goes through translation,</b> and the share of Eurovision songs originally in English rises from 7 % to 77 %. A rising <i>fight</i> may be pop English, not politics.</li>
             <li><b>The word list and the periods were built for samba:</b> 67 of 100 words are too rare to test in Eurovision (59 in samba), and the periods follow Brazilian history.</li>
             <li><b>Neighbours are shaky:</b> in samba only 13 % stay stable across bootstrap replicas, and the two methods barely agree (ρ = 0.07 samba, 0.20 Eurovision).</li>
